@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WE.DARKMAGIC | WE. – The Art House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dark-page">
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html" class="active">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="index.html" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+      <section class="sub-hero">
+        <div class="wrap sub-hero-grid">
+          <div>
+            <span class="eyebrow">WE.DARKMAGIC</span>
+            <h1 class="sub-title">WE.DARKMAGIC</h1>
+            <p class="sub-desc">Premium commercial photography for products, campaigns and brands.</p>
+            <div class="sub-actions">
+              <a href="enquire.html?division=darkmagic" class="btn light">Discuss your project</a>
+              <a href="https://wa.me/917010751626" target="_blank" rel="noopener noreferrer" class="btn link">WhatsApp us</a>
+            </div>
+            <p class="division-email">Commercial: <a href="mailto:mail.darkmagic@gmail.com">mail.darkmagic@gmail.com</a></p>
+          </div>
+          <div class="photo-slot dark">
+            <span class="photo-slot-frame"></span>
+            <div class="photo-slot-meta">
+              <span class="photo-slot-tag">WE.DARKMAGIC</span>
+              <span class="photo-slot-caption">Your commercial photo here</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <span class="eyebrow">WE.DARKMAGIC WORKS</span>
+          <h2 style="font-size:clamp(30px,3.6vw,46px);">Commercial showcase</h2>
+          <div class="work-grid">
+            <div class="work-tile">
+              <div class="photo-slot dark"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">PRODUCTS</span><span class="photo-slot-caption">Product photo here</span></div></div>
+              <h3>Products</h3>
+              <p>Commercial product photography</p>
+            </div>
+            <div class="work-tile">
+              <div class="photo-slot dark"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">CAMPAIGNS</span><span class="photo-slot-caption">Campaign photo here</span></div></div>
+              <h3>Campaigns</h3>
+              <p>Campaign direction and imagery</p>
+            </div>
+            <div class="work-tile">
+              <div class="photo-slot dark"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">BRANDS</span><span class="photo-slot-caption">Brand photo here</span></div></div>
+              <h3>Brands</h3>
+              <p>Brand storytelling visuals</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>

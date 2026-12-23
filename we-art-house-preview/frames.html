@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WE.FRAMES | WE. The Art House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .frame-price-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 28px;
+      }
+      .fp-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: transform 0.28s var(--ease), border-color 0.25s ease;
+      }
+      .fp-card:hover { transform: translateY(-3px); border-color: var(--ink); }
+      .fp-size { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+      .fp-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+      .fp-price-row { display: flex; align-items: baseline; gap: 8px; }
+      .fp-price { font-size: 28px; font-weight: 700; color: var(--ink); }
+      .fp-gst { font-size: 12px; color: var(--mute); font-weight: 500; }
+      .fp-note { margin: 20px 0 0; font-size: 13px; color: var(--mute); }
+      @media (max-width: 900px) { .frame-price-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .frame-price-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html" class="active">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="index.html" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+
+      <section class="sub-hero">
+        <div class="wrap sub-hero-grid">
+          <div>
+            <span class="eyebrow">WE.FRAMES</span>
+            <h1 class="sub-title">WE.FRAMES</h1>
+            <p class="sub-desc">Photo frames and gifts made from your favourite pictures.</p>
+            <div class="sub-actions">
+              <a href="enquire.html?division=frames" class="btn">Order a frame</a>
+              <a href="https://wa.me/917010751626" target="_blank" rel="noopener noreferrer" class="btn link">WhatsApp us</a>
+            </div>
+            <p class="division-email">Frames and gifts: <a href="mailto:mail.weframes@gmail.com">mail.weframes@gmail.com</a></p>
+          </div>
+          <div class="photo-slot">
+            <span class="photo-slot-frame"></span>
+            <div class="photo-slot-meta">
+              <span class="photo-slot-tag">WE.FRAMES</span>
+              <span class="photo-slot-caption">Your frame or gift photo here</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Frame Sizes & Pricing (1 Inch / 2 Inch +200 + GST 18%) -->
+      <section class="band alt" id="framePricing">
+        <div class="wrap">
+          <div class="ed-sec-head">
+            <div>
+              <span class="eyebrow">FRAME PRICING</span>
+              <h2>Photo frame sizes</h2>
+            </div>
+            <div class="cat-tabs" style="margin-top:0;" role="tablist" aria-label="Frame width">
+              <button type="button" role="tab" aria-selected="true" class="cat-tab active" data-inch="1" onclick="renderFrames(1, this)">1 Inch</button>
+              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-inch="2" onclick="renderFrames(2, this)">2 Inch</button>
+            </div>
+          </div>
+
+          <div class="frame-price-grid" id="frameGrid"></div>
+          <p class="fp-note">*All frame and gift prices are exclusive of 18% GST.</p>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <span class="eyebrow">WE.FRAMES WORKS</span>
+          <h2 style="font-size:clamp(30px,3.6vw,46px);">Frames &amp; gifts</h2>
+          <div class="work-grid">
+            <div class="work-tile">
+              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">PHOTO FRAMES</span><span class="photo-slot-caption">Frame photo here</span></div></div>
+              <h3>Photo Frames</h3>
+              <p>From ₹499 + GST (18%)</p>
+            </div>
+            <div class="work-tile">
+              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">RESIN FRAMES</span><span class="photo-slot-caption">Resin frame photo here</span></div></div>
+              <h3>Resin Frames</h3>
+              <p>Preserved keepsakes &amp; gifts · + GST (18%)</p>
+            </div>
+            <div class="work-tile">
+              <div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">CUSTOM GIFTS</span><span class="photo-slot-caption">Gift photo here</span></div></div>
+              <h3>Custom Gifts</h3>
+              <p>Personalized picture gifts · + GST (18%)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const FRAME_SIZES = [
+        { key: '12x8', label: '12×8', base: 499 },
+        { key: '10x15', label: '10×15', base: 799 },
+        { key: '12x18', label: '12×18', base: 1099 },
+        { key: '15x20', label: '15×20', base: 1400 },
+        { key: '16x22', label: '16×22', base: 1600 },
+        { key: '20x30', label: '20×30', base: 2800 },
+      ];
+
+      function renderFrames(inch, btn) {
+        if (btn) {
+          document.querySelectorAll('[data-inch]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+        }
+        const extra = inch === 2 ? 200 : 0;
+        document.getElementById('frameGrid').innerHTML = FRAME_SIZES.map((s) => {
+          const pr = s.base + extra;
+          return `
+            <article class="fp-card">
+              <div>
+                <span class="fp-meta">${inch} Inch Frame</span>
+                <div class="fp-size">${s.label}</div>
+              </div>
+              <div class="fp-price-row">
+                <span class="fp-price">₹${pr.toLocaleString('en-IN')}</span>
+                <span class="fp-gst">+ GST (18%)</span>
+              </div>
+              <a href="enquire.html?division=frames&size=${s.key}&inch=${inch}" class="btn outline" style="width:100%;">Order</a>
+            </article>
+          `;
+        }).join('');
+      }
+
+      renderFrames(1);
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>

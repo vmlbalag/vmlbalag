@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portrait | WE.3SSTUDIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .gallery-hero { padding: clamp(32px, 5vw, 56px) 0 32px; }
+      .gallery-hero h1 { font-size: clamp(38px, 5vw, 64px); margin-bottom: 12px; }
+      .gallery-hero p { margin: 0; font-size: 15.5px; color: var(--mute); max-width: 50ch; }
+
+      /* Balanced Editorial Gallery Grid */
+      .portrait-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .portrait-grid.landscape {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 20px;
+      }
+      .portrait-item {
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--line);
+        background: var(--ink);
+        overflow: hidden;
+        cursor: zoom-in;
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+      }
+      .portrait-grid.landscape .portrait-item {
+        aspect-ratio: 3 / 2;
+      }
+      .portrait-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        transition: transform 0.6s var(--ease);
+      }
+      .portrait-item:hover img { transform: scale(1.03); }
+
+      /* Fullscreen Lightbox */
+      .lb {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(14, 13, 12, 0.96);
+        backdrop-filter: blur(8px);
+        place-items: center;
+        padding: 28px;
+      }
+      .lb.open { display: grid; }
+      .lb img {
+        max-width: min(92vw, 1200px);
+        max-height: 86vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+      .lb-btn {
+        position: fixed;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(248, 245, 238, 0.28);
+        background: rgba(248, 245, 238, 0.08);
+        color: var(--bg);
+        font-size: 20px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .lb-btn:hover { background: rgba(248, 245, 238, 0.22); }
+      .lb-close { top: 20px; right: 24px; font-size: 24px; }
+      .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+      .lb-count {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: rgba(248, 245, 238, 0.72);
+      }
+
+      @media (max-width: 900px) {
+        .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .portrait-item.wide { grid-column: span 2; }
+      }
+      @media (max-width: 600px) {
+        .portrait-grid, .portrait-grid.landscape { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html" class="active">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="studio.html?category=weddings" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+
+      <section class="gallery-hero">
+        <div class="wrap">
+          <span class="eyebrow">WE.3SSTUDIO · PHOTOGRAPHS</span>
+          <h1>Portrait</h1>
+          <p>Selected portraits from WE.3SSTUDIO. Click any photograph to view full size.</p>
+        </div>
+      </section>
+
+      <section class="band alt" style="padding-top:44px;padding-bottom:76px;">
+        <div class="wrap">
+          <div class="portrait-grid">
+            <button type="button" class="portrait-item" onclick="openLb(0)" aria-label="View portrait 1">
+              <img src="images/3sstudio-wedding.jpg" alt="Portrait 1 — WE.3SSTUDIO" />
+            </button>
+            <button type="button" class="portrait-item" onclick="openLb(1)" aria-label="View portrait 2">
+              <img src="images/portrait-01.jpg" alt="Portrait 2 — WE.3SSTUDIO" />
+            </button>
+            <button type="button" class="portrait-item" onclick="openLb(2)" aria-label="View portrait 3">
+              <img src="images/portrait-04.jpg" alt="Portrait 3 — WE.3SSTUDIO" />
+            </button>
+          </div>
+          <div class="portrait-grid landscape">
+            <button type="button" class="portrait-item" onclick="openLb(3)" aria-label="View portrait 4">
+              <img src="images/portrait-02.jpg" alt="Portrait 4 — WE.3SSTUDIO" />
+            </button>
+            <button type="button" class="portrait-item" onclick="openLb(4)" aria-label="View portrait 5">
+              <img src="images/portrait-03.jpg" alt="Portrait 5 — WE.3SSTUDIO" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Portrait lightbox" onclick="if(event.target===this) closeLb()">
+      <button type="button" class="lb-btn lb-close" onclick="closeLb()" aria-label="Close">×</button>
+      <button type="button" class="lb-btn lb-prev" onclick="stepLb(-1)" aria-label="Previous photo">‹</button>
+      <img id="lbImg" src="" alt="Portrait preview" />
+      <button type="button" class="lb-btn lb-next" onclick="stepLb(1)" aria-label="Next photo">›</button>
+      <div class="lb-count" id="lbCount">1 / 5</div>
+    </div>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const PHOTOS = [
+        'images/3sstudio-wedding.jpg',
+        'images/portrait-01.jpg',
+        'images/portrait-04.jpg',
+        'images/portrait-02.jpg',
+        'images/portrait-03.jpg',
+      ];
+      let current = 0;
+
+      function openLb(idx) {
+        current = idx;
+        renderLb();
+        document.getElementById('lb').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        document.getElementById('lb').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      function stepLb(delta) {
+        current = (current + delta + PHOTOS.length) % PHOTOS.length;
+        renderLb();
+      }
+      function renderLb() {
+        document.getElementById('lbImg').src = PHOTOS[current];
+        document.getElementById('lbCount').textContent = `${current + 1} / ${PHOTOS.length}`;
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('lb').classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowRight') stepLb(1);
+        if (e.key === 'ArrowLeft') stepLb(-1);
+      });
+
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>
