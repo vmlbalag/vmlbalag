@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enquire | WE. The Art House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .enq-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 44px) 0 clamp(64px, 8vw, 96px);
+      }
+      .enq-head {
+        margin-bottom: 28px;
+      }
+      .enq-head h1 {
+        font-size: clamp(34px, 4.5vw, 52px);
+        margin-bottom: 10px;
+      }
+      .enq-head p {
+        margin: 0;
+        font-size: 15px;
+        color: var(--mute);
+        line-height: 1.6;
+      }
+      .enq-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: clamp(24px, 4vw, 42px);
+        box-shadow: 0 18px 44px rgba(17, 17, 17, 0.045);
+        transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      }
+      body.dark-page .enq-card {
+        background: #171614;
+        border-color: rgba(248, 245, 238, 0.16);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .enq-card .contact-form {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      body.dark-page .enq-card label {
+        color: rgba(248, 245, 238, 0.68);
+      }
+      body.dark-page .enq-card input,
+      body.dark-page .enq-card select,
+      body.dark-page .enq-card textarea {
+        background: #0f0e0d;
+        border-color: rgba(248, 245, 238, 0.22);
+        color: var(--bg);
+      }
+      body.dark-page .enq-card input:focus,
+      body.dark-page .enq-card select:focus,
+      body.dark-page .enq-card textarea:focus {
+        border-color: var(--bg);
+      }
+      body.dark-page .enq-card .btn:not(.outline):not(.link) {
+        background: var(--bg);
+        color: var(--ink);
+        border-color: var(--bg);
+      }
+      body.dark-page .enq-card .btn.outline {
+        background: transparent;
+        color: var(--bg);
+        border-color: rgba(248, 245, 238, 0.46);
+      }
+      body.dark-page .enq-card .btn.outline:hover {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .req-mark {
+        color: #9e472a;
+        margin-left: 2px;
+      }
+      body.dark-page .req-mark {
+        color: #f0b07a;
+      }
+      .field-error {
+        display: none;
+        padding: 12px 15px;
+        border-radius: 12px;
+        background: rgba(158, 71, 42, 0.08);
+        border: 1px solid rgba(158, 71, 42, 0.28);
+        color: #7d3219;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      body.dark-page .field-error {
+        background: rgba(240, 176, 122, 0.12);
+        border-color: rgba(240, 176, 122, 0.35);
+        color: #f5c99f;
+      }
+      .field-error.show {
+        display: block;
+      }
+      .input-invalid {
+        border-color: #9e472a !important;
+      }
+      body.dark-page .input-invalid {
+        border-color: #f0b07a !important;
+      }
+      .inch-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 5px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .inch-tab {
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+      }
+      .inch-tab.active {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .price-box {
+        padding: 16px 18px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        display: grid;
+        gap: 8px;
+        font-size: 13.5px;
+      }
+      .price-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        color: var(--ink-soft);
+      }
+      .price-line.total {
+        padding-top: 9px;
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .submit-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        padding-top: 4px;
+      }
+      .submit-btn {
+        min-height: 48px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .submit-btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .enq-helper {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--mute);
+        line-height: 1.5;
+      }
+      body.dark-page .enq-helper {
+        color: rgba(248, 245, 238, 0.56);
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      /* Confirmation View */
+      .confirm-panel {
+        display: grid;
+        gap: 22px;
+        animation: confirmFadeIn 0.36s var(--ease);
+      }
+      @keyframes confirmFadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .confirm-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      body.dark-page .confirm-top {
+        border-bottom-color: rgba(248, 245, 238, 0.14);
+      }
+      .confirm-check {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      body.dark-page .confirm-check {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .confirm-title {
+        margin: 0 0 6px;
+        font-size: clamp(24px, 3vw, 32px);
+        letter-spacing: -0.02em;
+      }
+      .confirm-sub {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--mute);
+        line-height: 1.55;
+      }
+      body.dark-page .confirm-sub {
+        color: rgba(248, 245, 238, 0.68);
+      }
+      .id-pill {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+      }
+      body.dark-page .id-pill {
+        background: #0f0e0d;
+        border-color: rgba(248, 245, 238, 0.18);
+      }
+      .id-pill-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      body.dark-page .id-pill-label {
+        color: rgba(248, 245, 238, 0.56);
+      }
+      .id-pill-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .id-pill-value {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+      body.dark-page .id-pill-value {
+        color: var(--bg);
+      }
+      .mini-copy-btn {
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s var(--ease);
+      }
+      .mini-copy-btn:hover {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      body.dark-page .mini-copy-btn {
+        background: transparent;
+        border-color: rgba(248, 245, 238, 0.28);
+        color: var(--bg);
+      }
+      body.dark-page .mini-copy-btn:hover {
+        background: var(--bg);
+        color: var(--ink);
+        border-color: var(--bg);
+      }
+      .summary-box {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 14px;
+      }
+      body.dark-page .summary-box {
+        background: #0f0e0d;
+        border-color: rgba(248, 245, 238, 0.14);
+      }
+      .summary-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .summary-head h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      body.dark-page .summary-head h3 {
+        color: rgba(248, 245, 238, 0.6);
+      }
+      .division-chip {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+      }
+      body.dark-page .division-chip {
+        background: #171614;
+        border-color: rgba(248, 245, 238, 0.24);
+        color: var(--bg);
+      }
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px 18px;
+      }
+      .summary-item {
+        display: grid;
+        gap: 2px;
+      }
+      .summary-item.full {
+        grid-column: 1 / -1;
+      }
+      .summary-key {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      body.dark-page .summary-key {
+        color: rgba(248, 245, 238, 0.54);
+      }
+      .summary-val {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      body.dark-page .summary-val {
+        color: var(--bg);
+      }
+      .summary-val.strong {
+        font-weight: 700;
+      }
+      .wa-preview-wrap {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--card);
+      }
+      body.dark-page .wa-preview-wrap {
+        border-color: rgba(248, 245, 238, 0.16);
+        background: #121110;
+      }
+      .wa-preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-alt);
+      }
+      body.dark-page .wa-preview-bar {
+        border-bottom-color: rgba(248, 245, 238, 0.12);
+        background: #1b1917;
+      }
+      .wa-preview-bar span {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      body.dark-page .wa-preview-bar span {
+        color: rgba(248, 245, 238, 0.62);
+      }
+      .wa-preview-text {
+        margin: 0;
+        padding: 16px 18px;
+        font-family: 'Google Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 290px;
+        overflow-y: auto;
+      }
+      body.dark-page .wa-preview-text {
+        color: rgba(248, 245, 238, 0.88);
+      }
+      .confirm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn-wa-primary {
+        background: var(--ink);
+        color: var(--bg);
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        padding: 14px 26px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+      }
+      .btn-wa-primary:hover {
+        transform: translateY(-1px);
+        opacity: 0.92;
+      }
+      body.dark-page .btn-wa-primary {
+        background: var(--bg);
+        color: var(--ink);
+        border-color: var(--bg);
+      }
+      .confirm-secondary-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        padding-top: 2px;
+      }
+      .text-action-btn {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+      }
+      .text-action-btn:hover {
+        color: var(--ink);
+      }
+      body.dark-page .text-action-btn {
+        color: rgba(248, 245, 238, 0.65);
+      }
+      body.dark-page .text-action-btn:hover {
+        color: var(--bg);
+      }
+      .enq-status-note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--mute);
+        line-height: 1.45;
+      }
+      body.dark-page .enq-status-note {
+        color: rgba(248, 245, 238, 0.56);
+      }
+      @media (max-width: 600px) {
+        .confirm-actions,
+        .submit-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-wa-primary,
+        .confirm-actions .btn,
+        .submit-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .id-pill {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html" id="navStudio">WE.3SSTUDIO</a>
+          <a href="darkmagic.html" id="navDarkmagic">WE.DARKMAGIC</a>
+          <a href="frames.html" id="navFrames">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="studio.html" id="backBtn" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+
+      <div class="wrap">
+        <div class="enq-wrap">
+          <div class="enq-head">
+            <span class="eyebrow" id="enqEyebrow">WE.3SSTUDIO</span>
+            <h1 id="enqTitle">Ask about your date</h1>
+            <p id="enqSub">Share your event details and we will prepare your official WhatsApp enquiry.</p>
+          </div>
+
+          <div class="enq-card">
+            <!-- FORM STATE -->
+            <form id="enqForm" class="contact-form" novalidate>
+              <div id="formError" class="field-error" role="alert"></div>
+
+              <!-- WE.3SSTUDIO fields -->
+              <label id="eventFieldWrap">
+                <span>Event<span class="req-mark">*</span></span>
+                <select id="enqEvent">
+                  <option value="">Select an event</option>
+                  <option value="weddings">Weddings</option>
+                  <option value="reception">Reception &amp; Engagement</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="maternity">Maternity</option>
+                  <option value="baby">Baby &amp; Newborn</option>
+                </select>
+              </label>
+
+              <label id="pkgFieldWrap">
+                Package
+                <select id="enqPackage">
+                  <option value="">Select an event first (optional)</option>
+                </select>
+              </label>
+
+              <!-- WE.DARKMAGIC fields -->
+              <div id="dmFieldsWrap" style="display:none;gap:16px;">
+                <div class="form-row">
+                  <label>
+                    <span>Service<span class="req-mark">*</span></span>
+                    <select id="enqService">
+                      <option value="">Select a service</option>
+                      <option value="Product Photography">Product Photography</option>
+                      <option value="Campaign Shoot">Campaign Shoot</option>
+                      <option value="Brand Photography">Brand Photography</option>
+                      <option value="Commercial Film / Reels">Commercial Film / Reels</option>
+                      <option value="Creative Direction &amp; Retouching">Creative Direction &amp; Retouching</option>
+                      <option value="Other Commercial Project">Other Commercial Project</option>
+                    </select>
+                  </label>
+                  <label>
+                    Project type
+                    <input id="enqProjectType" type="text" placeholder="e.g. Launch campaign, E-commerce" />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Business / Brand (optional)
+                    <input id="enqBusiness" type="text" placeholder="Brand or company name" />
+                  </label>
+                  <label>
+                    Budget (optional)
+                    <input id="enqBudget" type="text" placeholder="e.g. ₹25,000 – ₹50,000" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- WE.FRAMES fields -->
+              <div id="frameFieldsWrap" style="display:none;gap:16px;">
+                <label>
+                  Frame border width
+                  <div class="inch-tabs" role="tablist" aria-label="Frame width">
+                    <button type="button" role="tab" aria-selected="true" class="inch-tab active" data-inch="1" onclick="setInch(1, this)">1 Inch</button>
+                    <button type="button" role="tab" aria-selected="false" class="inch-tab" data-inch="2" onclick="setInch(2, this)">2 Inch</button>
+                  </div>
+                </label>
+                <div class="form-row">
+                  <label>
+                    Frame size
+                    <select id="enqFrameSize"></select>
+                  </label>
+                  <label>
+                    Quantity
+                    <input id="enqFrameQty" type="number" min="1" step="1" value="1" />
+                  </label>
+                </div>
+                <div class="price-box" id="framePriceBox">
+                  <div class="price-line"><span>Subtotal</span><span id="frameSubVal">₹499</span></div>
+                  <div class="price-line"><span>GST (18%)</span><span id="frameGstVal">₹90</span></div>
+                  <div class="price-line total"><span>Total (incl. 18% GST)</span><strong id="frameTotalVal">₹589</strong></div>
+                </div>
+              </div>
+
+              <!-- Common fields -->
+              <div class="form-row">
+                <label><span>Your name<span class="req-mark">*</span></span><input id="enqName" type="text" placeholder="Full name" autocomplete="name" /></label>
+                <label><span>Phone number<span class="req-mark">*</span></span><input id="enqPhone" type="tel" placeholder="Phone / WhatsApp number" autocomplete="tel" /></label>
+              </div>
+
+              <div class="form-row" id="dateTimeRow">
+                <label id="dateLabel"><span id="dateLabelText">Preferred date</span><input id="enqDate" type="date" /></label>
+                <label id="timeLabel">Preferred time<input id="enqTime" type="time" /></label>
+              </div>
+
+              <label id="locationLabel"><span id="locationLabelText">Event location</span><input id="enqLocation" type="text" placeholder="Venue name / City" /></label>
+              <label><span id="msgLabelText">Message</span><textarea id="enqMsg" rows="4" placeholder="Tell us what you are planning..."></textarea></label>
+
+              <div class="submit-row">
+                <button type="submit" id="submitBtn" class="btn submit-btn">Submit enquiry</button>
+                <a id="directMailBtn" href="mailto:mail.3sstudio@gmail.com" class="btn outline" style="border-radius:999px;padding:13px 22px;">Send email</a>
+              </div>
+              <p class="enq-helper">A unique enquiry reference ID will be generated and formatted automatically for WhatsApp.</p>
+            </form>
+
+            <!-- CONFIRMATION STATE -->
+            <section id="confirmPanel" class="confirm-panel hidden" aria-live="polite">
+              <div class="confirm-top">
+                <div>
+                  <span class="confirm-check" aria-hidden="true">✓</span>
+                  <span class="eyebrow" id="confirmEyebrow" style="display:block;margin-bottom:6px;">WE.3SSTUDIO</span>
+                  <h2 class="confirm-title" id="confirmTitle">Your enquiry is ready</h2>
+                  <p class="confirm-sub" id="confirmSub">Review your summary below and continue to WhatsApp to send it directly to our studio.</p>
+                </div>
+                <div class="id-pill">
+                  <span class="id-pill-label" id="confirmIdLabel">Enquiry ID</span>
+                  <div class="id-pill-row">
+                    <span class="id-pill-value" id="confirmIdValue">—</span>
+                    <button type="button" class="mini-copy-btn" id="copyIdBtn">Copy ID</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-box">
+                <div class="summary-head">
+                  <h3>Enquiry Summary</h3>
+                  <span class="division-chip" id="confirmDivChip">WE.3SSTUDIO</span>
+                </div>
+                <div class="summary-grid" id="summaryGrid"></div>
+              </div>
+
+              <div class="wa-preview-wrap" id="waPreviewWrap">
+                <div class="wa-preview-bar">
+                  <span>WhatsApp Message Preview</span>
+                  <button type="button" class="mini-copy-btn" id="copyMsgBtn">Copy message</button>
+                </div>
+                <pre class="wa-preview-text" id="waPreviewText"></pre>
+              </div>
+
+              <div class="confirm-actions">
+                <a id="continueWaBtn" href="https://wa.me/917010751626" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43ZM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9a9.85 9.85 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.01c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+                  <span id="continueWaLabel">Continue to WhatsApp</span>
+                </a>
+                <a id="confirmMailBtn" href="mailto:mail.3sstudio@gmail.com" class="btn outline" style="border-radius:999px;padding:13px 22px;">Send email</a>
+              </div>
+
+              <div class="confirm-secondary-links">
+                <button type="button" class="text-action-btn" id="editDetailsBtn">← Edit details</button>
+                <button type="button" class="text-action-btn" id="newEnquiryBtn">Start new enquiry</button>
+              </div>
+              <p class="enq-status-note" id="idStorageNote"></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const DIVIDER = '━━━━━━━━━━━━━━━━━━';
+
+      const META = {
+        studio: {
+          brand: 'WE.3SSTUDIO',
+          prefix: 'WE-3S',
+          idLabel: 'Enquiry ID',
+          title: 'Ask about your date',
+          sub: 'Share your event details and we will prepare a polished WhatsApp enquiry to confirm availability.',
+          email: 'mail.3sstudio@gmail.com',
+          waNumber: '917010751626',
+          back: 'studio.html',
+          navId: 'navStudio',
+          placeholder: 'Event venue, celebration highlights or special requests...',
+          msgLabel: 'Additional notes (optional)',
+          showPkg: true,
+          showDm: false,
+          showFrames: false,
+          dark: false,
+        },
+        darkmagic: {
+          brand: 'WE.DARKMAGIC',
+          prefix: 'WE-DM',
+          idLabel: 'Enquiry ID',
+          title: 'Discuss your project',
+          sub: 'Tell us about your product, campaign or brand shoot to prepare your creative project brief.',
+          email: 'mail.darkmagic@gmail.com',
+          waNumber: '917010751626',
+          back: 'darkmagic.html',
+          navId: 'navDarkmagic',
+          placeholder: 'Deliverables, creative direction, timeline or reference ideas...',
+          msgLabel: 'Project description (optional)',
+          showPkg: false,
+          showDm: true,
+          showFrames: false,
+          dark: true,
+        },
+        frames: {
+          brand: 'WE.FRAMES',
+          prefix: 'WE-FR',
+          idLabel: 'Order ID',
+          title: 'Order a frame',
+          sub: 'Select your preferred frame width, size and quantity to generate your official frame order enquiry.',
+          email: 'mail.weframes@gmail.com',
+          waNumber: '917010751626',
+          back: 'frames.html',
+          navId: 'navFrames',
+          placeholder: 'Photo orientation, mounting preference, gift note or custom size details...',
+          msgLabel: 'Additional notes (optional)',
+          showPkg: false,
+          showDm: false,
+          showFrames: true,
+          dark: false,
+        },
+      };
+
+      const EVENT_PACKAGES = {
+        weddings: {
+          label: 'Weddings',
+          items: [
+            'PHOTO ONLY (₹17,999)',
+            'BASIC (₹37,999)',
+            'BRONZE (₹44,999)',
+            'SILVER (₹59,999)',
+            'GOLD (₹68,999)',
+            'PREMIUM (₹89,999)',
+            'ELITE (₹1,09,999)',
+            'ELEGANT (₹1,39,999)',
+            'PLATINUM (₹1,59,999)',
+            'SIGNATURE (₹1,99,999)',
+          ],
+        },
+        reception: {
+          label: 'Reception & Engagement',
+          items: [
+            'PHOTO ONLY (₹16,999)',
+            'BASIC (₹29,999)',
+            'CLASSIC (₹39,999)',
+            'PREMIUM (₹49,999)',
+            'SIGNATURE (₹79,999)',
+            'ELITE (₹99,999)',
+          ],
+        },
+        birthday: {
+          label: 'Birthday',
+          items: [
+            'BASIC (₹9,999)',
+            'CLASSIC (₹16,999)',
+            'PREMIUM (₹24,999)',
+            'PREMIUM + (₹29,999)',
+            'SIGNATURE (₹38,999)',
+            'ELITE (₹44,999)',
+          ],
+        },
+        maternity: {
+          label: 'Maternity',
+          items: [
+            'MINI MATERNITY (₹7,999)',
+            'MINI + ALBUM (₹12,999)',
+            'CLASSIC (₹19,999)',
+            'PREMIUM (₹27,999)',
+            'PREMIUM + (₹33,999)',
+            'LUXE (₹44,999)',
+          ],
+        },
+        baby: {
+          label: 'Baby & Newborn',
+          items: [
+            'LITTLE MOMENTS (₹5,999)',
+            'CLASSIC (₹8,999)',
+            'PREMIUM (₹14,999)',
+            'ELITE (₹24,999)',
+          ],
+        },
+      };
+
+      const FRAME_SIZES = [
+        { key: '12x8', label: '12×8', base: 499 },
+        { key: '10x15', label: '10×15', base: 799 },
+        { key: '12x18', label: '12×18', base: 1099 },
+        { key: '15x20', label: '15×20', base: 1400 },
+        { key: '16x22', label: '16×22', base: 1600 },
+        { key: '20x30', label: '20×30', base: 2800 },
+      ];
+
+      const MONTHS = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+      ];
+
+      function cleanText(val) {
+        if (val === undefined || val === null) return '';
+        const s = String(val).replace(/\r\n/g, '\n').trim();
+        if (!s || s === 'undefined' || s === 'null') return '';
+        return s;
+      }
+
+      function formatINR(amount) {
+        const n = Math.round(Number(amount) || 0);
+        return `₹${n.toLocaleString('en-IN')}`;
+      }
+
+      function formatDateProfessional(isoDate) {
+        const clean = cleanText(isoDate);
+        if (!clean) return '';
+        const m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return clean;
+        const year = Number(m[1]);
+        const monthIdx = Number(m[2]) - 1;
+        const day = Number(m[3]);
+        if (monthIdx < 0 || monthIdx > 11 || day < 1 || day > 31) return clean;
+        return `${day} ${MONTHS[monthIdx]} ${year}`;
+      }
+
+      function formatTime12Hour(rawTime) {
+        const clean = cleanText(rawTime);
+        if (!clean) return '';
+        const m = clean.match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return clean;
+        let h = Number(m[1]);
+        const min = m[2];
+        if (!Number.isFinite(h) || h < 0 || h > 23) return clean;
+        const suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${min} ${suffix}`;
+      }
+
+      function buildSection(heading, lines) {
+        const valid = lines.map((l) => cleanText(l)).filter(Boolean);
+        if (!valid.length) return '';
+        return `${heading}\n${valid.join('\n')}`;
+      }
+
+      const qs = new URLSearchParams(location.search);
+      const divKey = META[qs.get('division')] ? qs.get('division') : 'studio';
+      const cfg = META[divKey];
+      const isFrames = divKey === 'frames';
+      const isDm = divKey === 'darkmagic';
+
+      let selectedInch = 1;
+      let activeEnquiryId = '';
+      let activeIdPersisted = false;
+      let lastGeneratedMessage = '';
+
+      // Apply division configuration
+      document.title = `${cfg.title} | ${cfg.brand}`;
+      document.getElementById('enqEyebrow').textContent = cfg.brand;
+      document.getElementById('enqTitle').textContent = cfg.title;
+      document.getElementById('enqSub').textContent = cfg.sub;
+      document.getElementById('backBtn').href = cfg.back;
+      document.getElementById(cfg.navId).classList.add('active');
+      document.getElementById('enqMsg').placeholder = cfg.placeholder;
+      document.getElementById('msgLabelText').textContent = cfg.msgLabel;
+
+      document.getElementById('eventFieldWrap').style.display = cfg.showPkg ? 'grid' : 'none';
+      document.getElementById('pkgFieldWrap').style.display = cfg.showPkg ? 'grid' : 'none';
+      document.getElementById('dmFieldsWrap').style.display = cfg.showDm ? 'grid' : 'none';
+      document.getElementById('frameFieldsWrap').style.display = cfg.showFrames ? 'grid' : 'none';
+
+      if (isFrames) {
+        document.getElementById('dateLabelText').textContent = 'Required by date (optional)';
+        document.getElementById('timeLabel').style.display = 'none';
+        document.getElementById('dateTimeRow').style.gridTemplateColumns = '1fr';
+        document.getElementById('locationLabelText').textContent = 'Delivery location';
+        document.getElementById('enqLocation').placeholder = 'City / Delivery address';
+      } else if (isDm) {
+        document.getElementById('dateLabelText').textContent = 'Preferred shoot date (optional)';
+        document.getElementById('timeLabel').style.display = 'none';
+        document.getElementById('dateTimeRow').style.gridTemplateColumns = '1fr';
+        document.getElementById('locationLabelText').textContent = 'Shoot location (optional)';
+        document.getElementById('enqLocation').placeholder = 'Studio / City / On-location';
+      }
+
+      if (cfg.dark) document.body.classList.add('dark-page');
+
+      function populatePackagesForEvent(eventKey, preselectText) {
+        const pkgSel = document.getElementById('enqPackage');
+        if (!eventKey || !EVENT_PACKAGES[eventKey]) {
+          pkgSel.innerHTML = '<option value="">Select an event first (optional)</option>';
+          return;
+        }
+        const group = EVENT_PACKAGES[eventKey];
+        pkgSel.innerHTML =
+          '<option value="">Select a package (optional)</option>' +
+          group.items.map((p) => `<option value="${p}">${p}</option>`).join('');
+        if (preselectText) {
+          const target = preselectText.toLowerCase().replace(/\s+/g, ' ');
+          const match = group.items.find((p) => {
+            const pNorm = p.toLowerCase().replace(/\s+/g, ' ');
+            const nameOnly = pNorm.split('(')[0].trim();
+            return target.includes(pNorm) || target.includes(nameOnly);
+          });
+          if (match) pkgSel.value = match;
+        }
+      }
+
+      function populateFrameSizes(keepKey) {
+        const sel = document.getElementById('enqFrameSize');
+        const prev = keepKey || sel.value || '12x8';
+        const extra = selectedInch === 2 ? 200 : 0;
+        sel.innerHTML =
+          FRAME_SIZES.map((s) => {
+            const pr = s.base + extra;
+            return `<option value="${s.key}" data-label="${s.label}" data-price="${pr}">${s.label} — ₹${pr.toLocaleString('en-IN')} + GST</option>`;
+          }).join('') +
+          `<option value="custom" data-label="Custom size" data-price="0">Custom size (mention in notes)</option>`;
+        if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      }
+
+      function setInch(inch, btn) {
+        selectedInch = inch;
+        document.querySelectorAll('.inch-tab').forEach((b) => {
+          const on = Number(b.dataset.inch) === inch;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        populateFrameSizes();
+        updateFrameTotal();
+        updateDirectEmailLink();
+      }
+
+      function getFrameCalculation() {
+        const sel = document.getElementById('enqFrameSize');
+        const opt = sel.options[sel.selectedIndex];
+        const unit = Number(opt?.dataset?.price || 0);
+        const label = opt?.dataset?.label || '12×8';
+        const qtyInput = document.getElementById('enqFrameQty');
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        const sub = unit * qty;
+        const gst = Math.round(sub * 0.18);
+        const total = sub + gst;
+        return {
+          width: `${selectedInch} Inch`,
+          label,
+          qty,
+          unit,
+          sub,
+          gst,
+          total,
+          hasPrice: unit > 0,
+        };
+      }
+
+      function updateFrameTotal() {
+        const info = getFrameCalculation();
+        if (info.hasPrice) {
+          document.getElementById('frameSubVal').textContent = formatINR(info.sub);
+          document.getElementById('frameGstVal').textContent = formatINR(info.gst);
+          document.getElementById('frameTotalVal').textContent = formatINR(info.total);
+        } else {
+          document.getElementById('frameSubVal').textContent = 'On enquiry';
+          document.getElementById('frameGstVal').textContent = '18%';
+          document.getElementById('frameTotalVal').textContent = 'On enquiry';
+        }
+        return info;
+      }
+
+      if (isFrames) {
+        const initInch = qs.get('inch') === '2' ? 2 : 1;
+        const initSize = qs.get('size') || '12x8';
+        selectedInch = initInch;
+        document.querySelectorAll('.inch-tab').forEach((b) => {
+          const on = Number(b.dataset.inch) === initInch;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        populateFrameSizes(initSize);
+        updateFrameTotal();
+      } else {
+        populateFrameSizes('12x8');
+      }
+
+      const incomingPkg = qs.get('package') || '';
+      if (incomingPkg && cfg.showPkg) {
+        const lower = incomingPkg.toLowerCase();
+        const detected =
+          lower.includes('reception') ? 'reception' :
+          lower.includes('birthday') ? 'birthday' :
+          lower.includes('maternity') ? 'maternity' :
+          lower.includes('baby') || lower.includes('newborn') ? 'baby' :
+          'weddings';
+        document.getElementById('enqEvent').value = detected;
+        populatePackagesForEvent(detected, incomingPkg);
+      }
+
+      function collectFormData() {
+        const evKey = cfg.showPkg ? cleanText(document.getElementById('enqEvent').value) : '';
+        const evLabel = evKey && EVENT_PACKAGES[evKey] ? EVENT_PACKAGES[evKey].label : '';
+        const pkg = cfg.showPkg ? cleanText(document.getElementById('enqPackage').value) : '';
+        const service = isDm ? cleanText(document.getElementById('enqService').value) : '';
+        const projectType = isDm ? cleanText(document.getElementById('enqProjectType').value) : '';
+        const business = isDm ? cleanText(document.getElementById('enqBusiness').value) : '';
+        const budget = isDm ? cleanText(document.getElementById('enqBudget').value) : '';
+        const frame = isFrames ? updateFrameTotal() : null;
+        const name = cleanText(document.getElementById('enqName').value);
+        const phone = cleanText(document.getElementById('enqPhone').value);
+        const rawDate = cleanText(document.getElementById('enqDate').value);
+        const formattedDate = formatDateProfessional(rawDate);
+        const rawTime = cfg.showPkg ? cleanText(document.getElementById('enqTime').value) : '';
+        const formattedTime = formatTime12Hour(rawTime);
+        const location = cleanText(document.getElementById('enqLocation').value);
+        const message = cleanText(document.getElementById('enqMsg').value);
+
+        return {
+          division: divKey,
+          brand: cfg.brand,
+          evKey,
+          evLabel,
+          pkg,
+          service,
+          projectType,
+          business,
+          budget,
+          frame,
+          name,
+          phone,
+          formattedDate,
+          formattedTime,
+          location,
+          message,
+        };
+      }
+
+      function formatWhatsAppMessage(data, enquiryId) {
+        if (divKey === 'studio') {
+          const isWedding = !data.evKey || data.evKey === 'weddings';
+          const introLine = isWedding
+            ? 'We have received a new wedding photography enquiry.'
+            : `We have received a new ${data.evLabel.toLowerCase()} photography enquiry.`;
+          const titleLine = isWedding
+            ? 'WEDDING ENQUIRY'
+            : `${data.evLabel.toUpperCase()} ENQUIRY`;
+
+          const blocks = [
+            `Hello WE.3SSTUDIO,\n\nThank you for considering us for your special celebration.\n${introLine}\n${DIVIDER}\n${titleLine}${enquiryId ? `\nEnquiry ID: ${enquiryId}` : ''}`,
+            buildSection('EVENT DETAILS', [
+              data.evLabel ? `Event: ${data.evLabel}` : '',
+              data.pkg ? `Package: ${data.pkg}` : '',
+              data.formattedDate ? `Preferred Date: ${data.formattedDate}` : '',
+              data.formattedTime ? `Preferred Time: ${data.formattedTime}` : '',
+              data.location ? `Location: ${data.location}` : '',
+            ]),
+            buildSection('CUSTOMER DETAILS', [
+              data.name ? `Name: ${data.name}` : '',
+              data.phone ? `Phone: ${data.phone}` : '',
+            ]),
+            buildSection('ADDITIONAL NOTES', [data.message]),
+          ].filter(Boolean);
+
+          return (
+            blocks.join('\n\n') +
+            `\n${DIVIDER}\nWe look forward to being part of your special moments.\n\nWE.3SSTUDIO\nWE. THE ART HOUSE\nThe Art House.`
+          );
+        }
+
+        if (divKey === 'frames') {
+          const f = data.frame;
+          const blocks = [
+            `Hello WE.FRAMES,\n\nThank you for choosing WE.FRAMES.\nWe have received your custom frame order enquiry.\n${DIVIDER}\nFRAME ORDER ENQUIRY${enquiryId ? `\nOrder ID: ${enquiryId}` : ''}`,
+            buildSection('ORDER DETAILS', [
+              f?.label ? `Frame Size: ${f.label}` : '',
+              f?.width ? `Frame Width: ${f.width}` : '',
+              f?.qty ? `Quantity: ${f.qty}` : '',
+            ]),
+            f?.hasPrice
+              ? buildSection('PRICE SUMMARY', [
+                  `Subtotal: ${formatINR(f.sub)}`,
+                  `GST (18%): ${formatINR(f.gst)}`,
+                  `Total Amount: ${formatINR(f.total)}`,
+                ])
+              : '',
+            buildSection('CUSTOMER DETAILS', [
+              data.name ? `Name: ${data.name}` : '',
+              data.phone ? `Phone: ${data.phone}` : '',
+              data.formattedDate ? `Required By: ${data.formattedDate}` : '',
+              data.location ? `Delivery Location: ${data.location}` : '',
+            ]),
+            buildSection('ADDITIONAL NOTES', [data.message]),
+          ].filter(Boolean);
+
+          return (
+            blocks.join('\n\n') +
+            `\n${DIVIDER}\nThank you for choosing WE.FRAMES.\n\nWE.FRAMES\nWE. THE ART HOUSE\nThe Art House.`
+          );
+        }
+
+        // darkmagic
+        const blocks = [
+          `Hello WE.DARKMAGIC,\n\nThank you for your interest in our creative services.\nWe have received your project enquiry.\n${DIVIDER}\nCREATIVE PROJECT ENQUIRY${enquiryId ? `\nEnquiry ID: ${enquiryId}` : ''}`,
+          buildSection('PROJECT DETAILS', [
+            data.service ? `Service: ${data.service}` : '',
+            data.projectType ? `Project Type: ${data.projectType}` : '',
+            data.formattedDate ? `Preferred Date: ${data.formattedDate}` : '',
+            data.location ? `Location: ${data.location}` : '',
+            data.budget ? `Budget: ${data.budget}` : '',
+          ]),
+          buildSection('CLIENT DETAILS', [
+            data.name ? `Name: ${data.name}` : '',
+            data.phone ? `Phone: ${data.phone}` : '',
+            data.business ? `Business / Brand: ${data.business}` : '',
+          ]),
+          buildSection('PROJECT DESCRIPTION', [data.message]),
+        ].filter(Boolean);
+
+        return (
+          blocks.join('\n\n') +
+          `\n${DIVIDER}\nWe look forward to creating something exceptional together.\n\nWE.DARKMAGIC\nWE. THE ART HOUSE\nThe Art House.`
+        );
+      }
+
+      function buildEmailSubject(data, enquiryId) {
+        const ref = enquiryId ? ` [${enquiryId}]` : '';
+        if (divKey === 'studio') {
+          return `${cfg.brand}${ref} — ${data.evLabel || 'Photography'} Enquiry${data.pkg ? ` (${data.pkg})` : ''}`;
+        }
+        if (divKey === 'frames') {
+          return `${cfg.brand}${ref} — Frame Order Enquiry (${data.frame.label}, ${data.frame.width})`;
+        }
+        return `${cfg.brand}${ref} — Creative Project Enquiry${data.service ? ` (${data.service})` : ''}`;
+      }
+
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${cfg.waNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      function buildMailUrl(data, message, enquiryId) {
+        const subject = buildEmailSubject(data, enquiryId);
+        return `mailto:${cfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      }
+
+      function updateDirectEmailLink() {
+        const data = collectFormData();
+        const msg = formatWhatsAppMessage(data, activeEnquiryId);
+        document.getElementById('directMailBtn').href = buildMailUrl(data, msg, activeEnquiryId);
+      }
+
+      function clearValidation() {
+        const errBox = document.getElementById('formError');
+        errBox.textContent = '';
+        errBox.classList.remove('show');
+        document.querySelectorAll('.input-invalid').forEach((el) => el.classList.remove('input-invalid'));
+      }
+
+      function showValidationError(msg, el) {
+        const errBox = document.getElementById('formError');
+        errBox.textContent = msg;
+        errBox.classList.add('show');
+        if (el) {
+          el.classList.add('input-invalid');
+          el.focus({ preventScroll: false });
+        }
+      }
+
+      function validateForm() {
+        clearValidation();
+        if (cfg.showPkg) {
+          const evEl = document.getElementById('enqEvent');
+          if (!cleanText(evEl.value)) {
+            showValidationError('Please select an event type to continue.', evEl);
+            return false;
+          }
+        }
+        if (isDm) {
+          const srvEl = document.getElementById('enqService');
+          if (!cleanText(srvEl.value)) {
+            showValidationError('Please select a service to continue.', srvEl);
+            return false;
+          }
+        }
+        if (isFrames) {
+          const qtyEl = document.getElementById('enqFrameQty');
+          const qtyVal = parseInt(qtyEl.value, 10);
+          if (!Number.isFinite(qtyVal) || qtyVal < 1) {
+            showValidationError('Please enter a valid quantity (at least 1).', qtyEl);
+            return false;
+          }
+        }
+        const nameEl = document.getElementById('enqName');
+        if (!cleanText(nameEl.value)) {
+          showValidationError('Please enter your name so we can address you properly.', nameEl);
+          return false;
+        }
+        const phoneEl = document.getElementById('enqPhone');
+        const digits = cleanText(phoneEl.value).replace(/\D/g, '');
+        if (digits.length < 7) {
+          showValidationError('Please enter a valid phone or WhatsApp number.', phoneEl);
+          return false;
+        }
+        return true;
+      }
+
+      function allocateLocalFallbackId() {
+        const key = `we_local_enq_seq_${cfg.prefix}`;
+        let next = 1;
+        try {
+          const stored = parseInt(localStorage.getItem(key) || '0', 10);
+          next = (Number.isFinite(stored) ? stored : 0) + 1;
+          localStorage.setItem(key, String(next));
+        } catch {
+          next = Math.floor(Date.now() % 9999) + 1;
+        }
+        return `${cfg.prefix}-${String(next).padStart(4, '0')}`;
+      }
+
+      async function allocatePersistentEnquiryId() {
+        if (activeEnquiryId) {
+          return { id: activeEnquiryId, persisted: activeIdPersisted };
+        }
+        try {
+          const res = await fetch('/api/enquiry-id', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ division: divKey }),
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload?.ok && payload?.id) {
+              return { id: String(payload.id), persisted: true };
+            }
+          }
+        } catch {
+          // Graceful fallback when running offline or on static local preview server
+        }
+        return { id: allocateLocalFallbackId(), persisted: false };
+      }
+
+      function renderSummaryGrid(data) {
+        const grid = document.getElementById('summaryGrid');
+        grid.innerHTML = '';
+
+        const items = [];
+        if (divKey === 'studio') {
+          if (data.evLabel) items.push(['Event', data.evLabel]);
+          if (data.pkg) items.push(['Package', data.pkg]);
+          if (data.formattedDate) items.push(['Preferred Date', data.formattedDate]);
+          if (data.formattedTime) items.push(['Preferred Time', data.formattedTime]);
+          if (data.location) items.push(['Location', data.location]);
+          if (data.name) items.push(['Name', data.name]);
+          if (data.phone) items.push(['Phone', data.phone]);
+          if (data.message) items.push(['Additional Notes', data.message, false, true]);
+        } else if (divKey === 'frames') {
+          items.push(['Frame Size', data.frame.label]);
+          items.push(['Frame Width', data.frame.width]);
+          items.push(['Quantity', String(data.frame.qty)]);
+          if (data.frame.hasPrice) {
+            items.push(['Subtotal', formatINR(data.frame.sub)]);
+            items.push(['GST (18%)', formatINR(data.frame.gst)]);
+            items.push(['Total Amount', formatINR(data.frame.total), true]);
+          }
+          if (data.name) items.push(['Name', data.name]);
+          if (data.phone) items.push(['Phone', data.phone]);
+          if (data.formattedDate) items.push(['Required By', data.formattedDate]);
+          if (data.location) items.push(['Delivery Location', data.location]);
+          if (data.message) items.push(['Additional Notes', data.message, false, true]);
+        } else {
+          if (data.service) items.push(['Service', data.service]);
+          if (data.projectType) items.push(['Project Type', data.projectType]);
+          if (data.formattedDate) items.push(['Preferred Date', data.formattedDate]);
+          if (data.location) items.push(['Location', data.location]);
+          if (data.budget) items.push(['Budget', data.budget]);
+          if (data.name) items.push(['Name', data.name]);
+          if (data.phone) items.push(['Phone', data.phone]);
+          if (data.business) items.push(['Business / Brand', data.business]);
+          if (data.message) items.push(['Project Description', data.message, false, true]);
+        }
+
+        items.forEach(([label, value, isStrong, isFull]) => {
+          const wrap = document.createElement('div');
+          wrap.className = isFull ? 'summary-item full' : 'summary-item';
+          const k = document.createElement('span');
+          k.className = 'summary-key';
+          k.textContent = label;
+          const v = document.createElement('span');
+          v.className = isStrong ? 'summary-val strong' : 'summary-val';
+          v.textContent = value;
+          wrap.appendChild(k);
+          wrap.appendChild(v);
+          grid.appendChild(wrap);
+        });
+      }
+
+      function showConfirmationView(data, id, persisted) {
+        const msg = formatWhatsAppMessage(data, id);
+        lastGeneratedMessage = msg;
+
+        document.getElementById('confirmEyebrow').textContent = `${cfg.brand} · ENQUIRY READY`;
+        document.getElementById('confirmDivChip').textContent = cfg.brand;
+        document.getElementById('confirmIdLabel').textContent = cfg.idLabel;
+        document.getElementById('confirmIdValue').textContent = id;
+        document.getElementById('confirmTitle').textContent =
+          divKey === 'frames' ? 'Your frame enquiry is ready' :
+          divKey === 'darkmagic' ? 'Your project enquiry is ready' :
+          'Your enquiry is ready';
+        document.getElementById('confirmSub').textContent =
+          divKey === 'frames'
+            ? 'Review your order summary below, then tap Send to send your order directly to our WhatsApp.'
+            : 'Review your details below, then tap Continue to WhatsApp to send this official enquiry straight to our team.';
+
+        renderSummaryGrid(data);
+        document.getElementById('waPreviewWrap').classList.toggle('hidden', divKey === 'frames');
+        document.getElementById('continueWaLabel').textContent =
+          divKey === 'frames' ? 'Send' : 'Continue to WhatsApp';
+        document.getElementById('waPreviewText').textContent = msg;
+        document.getElementById('continueWaBtn').href = buildWhatsAppUrl(msg);
+        document.getElementById('confirmMailBtn').href = buildMailUrl(data, msg, id);
+        document.getElementById('idStorageNote').textContent = persisted
+          ? `Reference ${id} has been uniquely registered for ${cfg.brand}.`
+          : `Reference ${id} generated in offline preview mode.`;
+
+        document.getElementById('enqForm').classList.add('hidden');
+        document.getElementById('confirmPanel').classList.remove('hidden');
+        document.querySelector('.enq-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      async function copyTextWithFeedback(text, btn, defaultLabel) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+        } catch {
+          btn.textContent = 'Select manually';
+          setTimeout(() => { btn.textContent = defaultLabel; }, 2200);
+        }
+      }
+
+      document.getElementById('enqForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Preparing enquiry…';
+
+        try {
+          const data = collectFormData();
+          const allocated = await allocatePersistentEnquiryId();
+          activeEnquiryId = allocated.id;
+          activeIdPersisted = allocated.persisted;
+          showConfirmationView(data, activeEnquiryId, activeIdPersisted);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+
+      document.getElementById('copyIdBtn').addEventListener('click', (e) => {
+        copyTextWithFeedback(activeEnquiryId, e.currentTarget, 'Copy ID');
+      });
+
+      document.getElementById('copyMsgBtn').addEventListener('click', (e) => {
+        copyTextWithFeedback(lastGeneratedMessage, e.currentTarget, 'Copy message');
+      });
+
+      document.getElementById('editDetailsBtn').addEventListener('click', () => {
+        document.getElementById('confirmPanel').classList.add('hidden');
+        document.getElementById('enqForm').classList.remove('hidden');
+        document.getElementById('submitBtn').textContent = 'Update enquiry';
+      });
+
+      document.getElementById('newEnquiryBtn').addEventListener('click', () => {
+        activeEnquiryId = '';
+        activeIdPersisted = false;
+        lastGeneratedMessage = '';
+        document.getElementById('enqForm').reset();
+        if (isFrames) {
+          selectedInch = 1;
+          document.querySelectorAll('.inch-tab').forEach((b) => {
+            const on = Number(b.dataset.inch) === 1;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          populateFrameSizes('12x8');
+          document.getElementById('enqFrameQty').value = '1';
+          updateFrameTotal();
+        }
+        if (cfg.showPkg) {
+          populatePackagesForEvent('');
+        }
+        clearValidation();
+        document.getElementById('submitBtn').textContent = 'Submit enquiry';
+        document.getElementById('confirmPanel').classList.add('hidden');
+        document.getElementById('enqForm').classList.remove('hidden');
+        updateDirectEmailLink();
+      });
+
+      document.getElementById('enqFrameSize').addEventListener('change', () => {
+        updateFrameTotal();
+        updateDirectEmailLink();
+      });
+      document.getElementById('enqFrameQty').addEventListener('input', () => {
+        updateFrameTotal();
+        updateDirectEmailLink();
+      });
+      document.getElementById('enqEvent').addEventListener('change', (e) => {
+        populatePackagesForEvent(e.target.value);
+        updateDirectEmailLink();
+      });
+
+      [
+        'enqEvent', 'enqPackage', 'enqService', 'enqProjectType',
+        'enqBusiness', 'enqBudget', 'enqName', 'enqPhone',
+        'enqDate', 'enqTime', 'enqLocation', 'enqMsg',
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateDirectEmailLink);
+          el.addEventListener('change', updateDirectEmailLink);
+        }
+      });
+
+      updateDirectEmailLink();
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>

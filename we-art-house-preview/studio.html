@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WE.3SSTUDIO | WE. – The Art House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html" class="active">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="index.html" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+      <!-- Studio Header + Category Tabs -->
+      <section class="sub-hero" style="padding-bottom:36px;">
+        <div class="wrap">
+          <div class="sub-hero-grid">
+            <div>
+              <span class="eyebrow">WE.3SSTUDIO</span>
+              <h1 class="sub-title">WE.3SSTUDIO</h1>
+              <p class="sub-desc">Wedding photography for close, personal celebrations: engagement, ceremony and reception.</p>
+              <div class="sub-actions">
+                <a href="enquire.html?division=studio" class="btn">Ask about your date</a>
+                <a href="packages.html" class="btn link" id="heroPkgLink">See packages</a>
+              </div>
+              <p class="division-email">Weddings: <a href="mailto:mail.3sstudio@gmail.com">mail.3sstudio@gmail.com</a></p>
+            </div>
+            <div class="photo-slot has-img" style="aspect-ratio:4/5;max-height:460px;">
+              <img src="images/3sstudio-wedding.jpg" alt="WE.3SSTUDIO Bridal Wedding Portrait" />
+            </div>
+          </div>
+
+          <div class="cat-tabs" id="catTabs" role="tablist" aria-label="WE.3SSTUDIO categories"></div>
+        </div>
+      </section>
+
+      <!-- 1. Stills (Photo Works) -->
+      <section class="band alt" id="stillsSection">
+        <div class="wrap">
+          <div class="ed-sec-head">
+            <div>
+              <span class="eyebrow" id="stillsEyebrow">WEDDINGS · PHOTOGRAPHS</span>
+              <h2>Photographs</h2>
+            </div>
+            <p id="stillsSub">Selected photographs from real celebrations.</p>
+          </div>
+          <div class="work-grid" id="stillsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 2. Motion Films (Visual Stories) -->
+      <section class="band" id="filmsSection">
+        <div class="wrap">
+          <div class="ed-sec-head">
+            <div>
+              <span class="eyebrow" id="filmsEyebrow">WEDDINGS · VISUAL STORIES</span>
+              <h2>Motion Films</h2>
+            </div>
+            <p id="filmsSub">Short films and highlights crafted with sound and rhythm.</p>
+          </div>
+          <div class="films-grid" id="filmsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Signature Albums (Album Works) -->
+      <section class="band alt" id="albumsSection">
+        <div class="wrap">
+          <div class="ed-sec-head">
+            <div>
+              <span class="eyebrow" id="albumsEyebrow">WEDDINGS · HEIRLOOM EDITIONS</span>
+              <h2>Signature Albums</h2>
+            </div>
+            <p id="albumsSub">Curated album spreads designed to be held and kept.</p>
+          </div>
+          <div class="albums-grid" id="albumsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Packages -->
+      <section class="band" id="packagesCtaSection">
+        <div class="wrap">
+          <div class="pkg-cta-card">
+            <div>
+              <span class="eyebrow" id="pkgEyebrow">WEDDINGS · COLLECTIONS</span>
+              <h2 id="pkgTitle">Wedding Packages</h2>
+              <p id="pkgSub">Explore exact services, deliverables, complimentary items and terms for every collection.</p>
+            </div>
+            <div class="pkg-cta-meta">
+              <span class="pkg-cta-price" id="pkgStarting">From ₹17,999 · 10 Collections</span>
+              <a href="packages.html?category=weddings" class="btn" id="pkgBtn">See packages</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const STUDIO_TABS = [
+        {
+          key: 'weddings',
+          label: 'Weddings',
+          pkgTitle: 'Wedding Packages',
+          pkgMeta: 'From ₹17,999 + GST (18%) · 10 Collections',
+          stillsSub: 'Quiet rituals, candid emotion and timeless portraits from wedding days.',
+          stills: [
+            { img: 'images/3sstudio-wedding.jpg', alt: 'Portrait', title: 'Portrait', sub: 'Ceremony · View gallery →', href: 'portrait.html' },
+            { tag: 'CEREMONY', caption: 'Your ceremony photo here', title: 'Sacred Vows', sub: 'Muhurtham moments' },
+            { tag: 'COUPLE', caption: 'Your couple portrait here', title: 'Couple Portraits', sub: 'Editorial' },
+          ],
+          filmsSub: 'Wedding films, teasers and montage stories edited with heart.',
+          films: [
+            { tag: 'WEDDING FILM', caption: 'Wedding highlight film here', title: 'Wedding Highlight', sub: 'Visual story' },
+            { tag: 'TEASER', caption: 'Wedding teaser film here', title: 'Montage & Teaser', sub: 'Short film' },
+          ],
+          albumsSub: 'Heirloom wedding albums crafted for generations.',
+          albums: [
+            { tag: 'SPREAD', caption: 'Wedding album spread here', title: 'Premium Wedding Album', sub: 'Album layout' },
+            { tag: 'OUTDOOR', caption: 'Outdoor album spread here', title: 'Outdoor & Miniature Edition', sub: 'Companion book' },
+          ],
+        },
+        {
+          key: 'reception',
+          label: 'Reception & Engagement',
+          pkgTitle: 'Reception & Engagement Packages',
+          pkgMeta: 'From ₹16,999 + GST (18%) · 6 Collections',
+          stillsSub: 'Evening glamour, ring ceremonies and relaxed outdoor portraits.',
+          stills: [
+            { tag: 'ENGAGEMENT', caption: 'Engagement photo here', title: 'Engagement Moments', sub: 'Close celebrations' },
+            { tag: 'RECEPTION', caption: 'Reception photo here', title: 'Evening Portraits', sub: 'Stage & candids' },
+            { tag: 'OUTDOOR', caption: 'Outdoor couple photo here', title: 'Outdoor Session', sub: 'Couple portraits' },
+          ],
+          filmsSub: 'Candid evening highlights and celebration reels.',
+          films: [
+            { tag: 'EVENT FILM', caption: 'Reception film here', title: 'Reception Film', sub: 'Edited event story' },
+            { tag: 'REELS', caption: 'Engagement teaser here', title: 'Highlight & Teaser', sub: 'Visual story' },
+          ],
+          albumsSub: 'Classic and Premium Plus albums built around your evening.',
+          albums: [
+            { tag: 'SPREAD', caption: 'Reception album spread here', title: 'Reception Album', sub: 'Album spread' },
+            { tag: 'MINIATURE', caption: 'Miniature album spread here', title: 'Miniature Outdoor Album', sub: 'Compact keepsake' },
+          ],
+        },
+        {
+          key: 'birthday',
+          label: 'Birthday',
+          pkgTitle: 'Birthday Packages',
+          pkgMeta: 'From ₹9,999 + GST (18%) · 6 Collections',
+          stillsSub: 'Joyful milestones, candid laughter and family portraits.',
+          stills: [
+            { tag: 'MILESTONE', caption: 'Birthday portrait here', title: 'Birthday Portraits', sub: 'Candid celebration' },
+            { tag: 'FAMILY', caption: 'Family birthday photo here', title: 'Family & Guests', sub: 'Warm moments' },
+            { tag: 'OUTDOOR', caption: 'Outdoor birthday photo here', title: 'Outdoor Session', sub: 'Playful frames' },
+          ],
+          filmsSub: 'Celebration films, teasers and montage reels full of energy.',
+          films: [
+            { tag: 'CELEBRATION FILM', caption: 'Birthday film here', title: 'Celebration Film', sub: 'Full visual story' },
+            { tag: 'TEASER', caption: 'Birthday teaser here', title: 'Montage & Reels', sub: 'Short highlight' },
+          ],
+          albumsSub: 'Standard, Classic and Premium Plus birthday editions.',
+          albums: [
+            { tag: 'SPREAD', caption: 'Birthday album spread here', title: 'Birthday Album', sub: 'Opening spread' },
+            { tag: 'STORY', caption: 'Second spread here', title: 'Celebration Sequence', sub: 'Family edition' },
+          ],
+        },
+        {
+          key: 'maternity',
+          label: 'Maternity',
+          pkgTitle: 'Maternity Packages',
+          pkgMeta: 'From ₹7,999 + GST (18%) · 6 Collections',
+          stillsSub: 'Soft indoor portraits, family warmth and outdoor maternity frames.',
+          stills: [
+            { tag: 'PORTRAIT', caption: 'Maternity portrait here', title: 'Motherhood Portraits', sub: 'Indoor session' },
+            { tag: 'COUPLE', caption: 'Couple maternity photo here', title: 'Couple Frames', sub: 'Quiet connection' },
+            { tag: 'OUTDOOR', caption: 'Outdoor maternity photo here', title: 'Golden Hour Session', sub: 'Outdoor shoot' },
+          ],
+          filmsSub: 'Intimate maternity films, teasers and keepsake reels.',
+          films: [
+            { tag: 'MATERNITY FILM', caption: 'Maternity film here', title: 'Maternity Film', sub: 'Visual story' },
+            { tag: 'TEASER', caption: 'Maternity teaser here', title: 'Highlight & Reels', sub: 'Short story' },
+          ],
+          albumsSub: 'Gentle album layouts preserving this fleeting chapter.',
+          albums: [
+            { tag: 'SPREAD', caption: 'Maternity album spread here', title: 'Maternity Album', sub: 'Editorial spread' },
+            { tag: 'LUXE', caption: 'Premium album spread here', title: 'Luxe Keepsake Edition', sub: 'Signature print' },
+          ],
+        },
+        {
+          key: 'baby',
+          label: 'Baby & Newborn',
+          pkgTitle: 'Baby Shoot & Newborn Packages',
+          pkgMeta: 'From ₹5,999 + GST (18%) · 4 Collections',
+          stillsSub: 'Tender newborn portraits, curated props and family frames.',
+          stills: [
+            { tag: 'NEWBORN', caption: 'Newborn portrait here', title: 'Little Moments', sub: 'Indoor studio' },
+            { tag: 'PROPS', caption: 'Baby prop setup photo here', title: 'Curated Setups', sub: 'Styled props' },
+            { tag: 'FAMILY', caption: 'Parents & baby photo here', title: 'Parents & Family', sub: 'Warm portraits' },
+          ],
+          filmsSub: 'Gentle candid baby films and short montage glimpses.',
+          films: [
+            { tag: 'BABY FILM', caption: 'Cinematic baby film here', title: 'Cinematic Baby Film', sub: 'Visual story' },
+            { tag: 'GLIMPSE', caption: 'Baby reel here', title: 'Montage Glimpse', sub: 'Short reel' },
+          ],
+          albumsSub: 'Mini, Classic and Premium baby albums made to treasure.',
+          albums: [
+            { tag: 'MINI ALBUM', caption: 'Baby mini album spread here', title: 'Mini Keepsake Album', sub: 'First chapter' },
+            { tag: 'PREMIUM', caption: 'Baby premium album here', title: 'Premium Baby Album', sub: 'Heirloom print' },
+          ],
+        },
+      ];
+
+      document.getElementById('catTabs').innerHTML = STUDIO_TABS.map((t, i) =>
+        `<button type="button" role="tab" aria-selected="${i === 0}" class="cat-tab ${i === 0 ? 'active' : ''}" onclick="renderTab('${t.key}', this)">${t.label}</button>`
+      ).join('');
+
+      function renderTab(key, btn) {
+        if (btn) {
+          document.querySelectorAll('.cat-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        }
+        const t = STUDIO_TABS.find(x => x.key === key) || STUDIO_TABS[0];
+        const up = t.label.toUpperCase();
+
+        document.getElementById('stillsEyebrow').textContent = `${up} · PHOTOGRAPHS`;
+        document.getElementById('stillsSub').textContent = t.stillsSub;
+        document.getElementById('stillsGrid').innerHTML = t.stills.map(s => {
+          const inner = `
+            ${s.img
+              ? `<div class="photo-slot has-img"><img src="${s.img}" alt="${s.alt}" /></div>`
+              : `<div class="photo-slot"><span class="photo-slot-frame"></span><div class="photo-slot-meta"><span class="photo-slot-tag">${s.tag}</span><span class="photo-slot-caption">${s.caption}</span></div></div>`
+            }
+            <h3>${s.title}</h3>
+            <p>${s.sub}</p>
+          `;
+          return s.href
+            ? `<a href="${s.href}" class="work-tile" style="cursor:pointer;">${inner}</a>`
+            : `<div class="work-tile">${inner}</div>`;
+        }).join('');
+
+        document.getElementById('filmsEyebrow').textContent = `${up} · VISUAL STORIES`;
+        document.getElementById('filmsSub').textContent = t.filmsSub;
+        document.getElementById('filmsGrid').innerHTML = t.films.map(f => `
+          <div class="film-tile">
+            <div class="photo-slot">
+              <span class="photo-slot-frame"></span>
+              <div class="photo-slot-meta">
+                <div class="film-play" aria-hidden="true">▶</div>
+                <span class="photo-slot-tag">${f.tag}</span>
+                <span class="photo-slot-caption">${f.caption}</span>
+              </div>
+            </div>
+            <h3>${f.title}</h3>
+            <p>${f.sub}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('albumsEyebrow').textContent = `${up} · HEIRLOOM EDITIONS`;
+        document.getElementById('albumsSub').textContent = t.albumsSub;
+        document.getElementById('albumsGrid').innerHTML = t.albums.map(a => `
+          <div class="album-tile">
+            <div class="photo-slot">
+              <span class="photo-slot-frame"></span>
+              <div class="photo-slot-meta">
+                <span class="photo-slot-tag">${a.tag}</span>
+                <span class="photo-slot-caption">${a.caption}</span>
+              </div>
+            </div>
+            <h3>${a.title}</h3>
+            <p>${a.sub}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('pkgEyebrow').textContent = `${up} · COLLECTIONS`;
+        document.getElementById('pkgTitle').textContent = t.pkgTitle;
+        document.getElementById('pkgStarting').textContent = t.pkgMeta;
+        document.getElementById('pkgBtn').href = `packages.html?category=${t.key}`;
+        document.getElementById('heroPkgLink').href = `packages.html?category=${t.key}`;
+      }
+
+      const initialCat = new URLSearchParams(location.search).get('category');
+      if (initialCat && STUDIO_TABS.some(t => t.key === initialCat)) {
+        const match = Array.from(document.querySelectorAll('.cat-tab')).find(b => b.getAttribute('onclick')?.includes(`'${initialCat}'`));
+        renderTab(initialCat, match);
+      } else {
+        renderTab('weddings');
+      }
+
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>

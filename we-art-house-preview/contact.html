@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | WE. The Art House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .contact-solo {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 48px) 0 clamp(68px, 8vw, 108px);
+      }
+      .contact-list-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(24px, 4vw, 44px);
+        box-shadow: 0 14px 36px rgba(17, 17, 17, 0.04);
+      }
+      .contact-solo .contact-item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+      .contact-solo .contact-item:first-child {
+        border-top: 0;
+        padding-top: 6px;
+      }
+      .contact-solo .contact-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 6px;
+      }
+      .contact-solo .contact-label {
+        margin: 0;
+      }
+      .contact-solo .contact-value {
+        font-size: clamp(18px, 1.8vw, 22px);
+        font-weight: 500;
+      }
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav-hd">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-mark">WE.</a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <button type="button" class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap back-strip">
+        <a href="index.html" class="back-btn" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+      </div>
+
+      <div class="wrap">
+        <section class="contact-solo">
+          <span class="eyebrow">DISCOVER WE. THE ART HOUSE</span>
+          <h1 class="contact-title">Talk to us</h1>
+
+          <div class="contact-list-card">
+            <div class="contact-item">
+              <span class="contact-label">Call us</span>
+              <div class="contact-value"><a href="tel:+917010751626">70107 51626</a> or <a href="tel:+918015510081">80155 10081</a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">WhatsApp</span>
+              <div class="contact-value"><a href="https://wa.me/917010751626" target="_blank" rel="noopener noreferrer">WhatsApp us →</a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Weddings</span>
+              <div class="contact-value"><a href="mailto:mail.3sstudio@gmail.com">mail.3sstudio@gmail.com</a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Commercial</span>
+              <div class="contact-value"><a href="mailto:mail.darkmagic@gmail.com">mail.darkmagic@gmail.com</a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Frames and gifts</span>
+              <div class="contact-value"><a href="mailto:mail.weframes@gmail.com">mail.weframes@gmail.com</a></div>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="https://wa.me/917010751626" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp us</a>
+            <a href="tel:+917010751626" class="btn outline">Call 70107 51626</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap ftr-inner">
+        <span class="ftr-brand"><strong>WE.</strong> The Art House</span>
+        <div class="ftr-links">
+          <a href="index.html">Home</a>
+          <a href="studio.html">WE.3SSTUDIO</a>
+          <a href="darkmagic.html">WE.DARKMAGIC</a>
+          <a href="frames.html">WE.FRAMES</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    </script>
+  </body>
+</html>

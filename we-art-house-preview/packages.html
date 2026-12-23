@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WE. – Packages | WE.3SSTUDIO</title>
+    <meta name="description" content="Explore WE.3SSTUDIO Wedding, Reception & Engagement, Birthday, Maternity, and Baby Shoot & Newborn packages." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8f5ee;
+        --bg-alt: #f0ebe0;
+        --card: #fffefd;
+        --ink: #111111;
+        --ink-soft: #3a3732;
+        --mute: #676259;
+        --line: #d9d1c3;
+        --accent: #7e664b;
+        --font-sans: 'Google Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --max-w: 1320px;
+        --gutter: max(5vw, 22px);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; color-scheme: light; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; }
+      h1, h2, h3 { margin: 0; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+      .wrap { width: 100%; max-width: calc(var(--max-w) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
+      .band { padding-block: clamp(56px, 7vw, 96px); border-top: 1px solid var(--line); }
+
+      .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mute); margin-bottom: 16px; }
+      .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; opacity: 0.55; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; transition: all 0.28s var(--ease); }
+      .btn:hover { background: transparent; color: var(--ink); transform: translateY(-1px); }
+      .btn.outline { background: transparent; color: var(--ink); }
+      .btn.outline:hover { background: var(--ink); color: var(--bg); }
+      .btn.link { padding: 0 0 4px; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--ink); }
+      .btn.link:hover { color: var(--accent); transform: none; }
+
+      /* Sticky Top Bar with Back Button */
+      .top-bar { position: sticky; top: 0; z-index: 50; background: rgba(248,245,238,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+      .top-inner { max-width: calc(var(--max-w) + var(--gutter) * 2); margin: 0 auto; padding: 16px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border: 1px solid var(--line); background: var(--card); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.25s var(--ease); }
+      .back-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+      .brand-mark { font-family: var(--font-sans); font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
+      .top-right { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+
+      /* Page Header & Tabs */
+      .pkg-hero { padding: clamp(44px, 6vw, 76px) 0 36px; background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+      .pkg-hero h1 { font-size: clamp(38px, 4.8vw, 64px); }
+      .pkg-sub { margin: 12px 0 28px; font-size: 15.5px; color: var(--mute); }
+      .pkg-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+      .pkg-tab { padding: 10px 18px; border: 1px solid var(--line); background: var(--card); font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; color: var(--ink-soft); transition: all 0.25s var(--ease); }
+      .pkg-tab:hover { border-color: var(--ink); color: var(--ink); }
+      .pkg-tab.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+      /* Package Cards */
+      .pkg-section { padding: clamp(44px, 5vw, 68px) 0; background: var(--bg-alt); }
+      .pkg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      .pkg-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); padding: clamp(26px, 3vw, 40px); transition: border-color 0.3s ease, transform 0.3s var(--ease); }
+      .pkg-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+      .pkg-card.featured { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+      .pkg-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+      .pkg-num { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 4px; }
+      .pkg-name { font-family: var(--font-sans); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1; }
+      .pkg-price { font-family: var(--font-sans); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; white-space: nowrap; }
+      .pkg-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; flex: 1; margin-bottom: 28px; }
+      .pkg-groups.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pkg-group h4 { margin: 0 0 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+      .pkg-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.48; color: var(--ink-soft); }
+      .pkg-group ul li { position: relative; padding-left: 12px; }
+      .pkg-group ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+      .pkg-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+      .pkg-deposit { font-size: 12px; color: var(--mute); }
+
+      .addons-box { margin-top: 32px; padding: 28px clamp(22px, 3vw, 36px); background: var(--card); border: 1px solid var(--line); }
+      .addons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; }
+      .addon-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+      .addon-item span { color: var(--ink-soft); }
+      .addon-item strong { font-size: 16px; white-space: nowrap; }
+      .policy-strip { margin-top: 22px; padding: 16px 22px; border-left: 2px solid var(--ink); background: var(--card); font-size: 14px; color: var(--ink-soft); }
+
+      /* Terms */
+      .terms-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+      .terms-title { font-size: clamp(32px, 3.8vw, 48px); margin-bottom: 14px; }
+      .terms-note { font-size: 14px; color: var(--mute); margin: 0; }
+      .terms-list { border-top: 1px solid var(--line); }
+      .term-row { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .term-num { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent); padding-top: 4px; }
+      .term-row p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
+      .term-row strong { color: var(--ink); font-weight: 600; }
+
+      .bottom-back { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+      @media (max-width: 1080px) { .pkg-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 900px) { .terms-grid { grid-template-columns: 1fr; } .addons-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 720px) { .pkg-groups, .pkg-groups.two-col, .addons-grid { grid-template-columns: 1fr; } .top-right { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-inner">
+        <a href="studio.html" class="back-btn" id="backTop" onclick="if(document.referrer.includes(location.host) && history.length>1){event.preventDefault();history.back();}">← Back</a>
+        <a href="index.html" class="brand-mark">WE.</a>
+        <a href="index.html" class="top-right" style="color:var(--ink);">Home</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="pkg-hero">
+        <div class="wrap">
+          <span class="eyebrow">WE.3SSTUDIO · COLLECTIONS</span>
+          <h1 id="catTitle">Wedding Packages</h1>
+          <p class="pkg-sub" id="catSub">Full coverage collections for intimate and grand weddings.</p>
+          <div class="pkg-tabs" id="catTabs" role="tablist" aria-label="Package categories"></div>
+        </div>
+      </section>
+
+      <section class="pkg-section">
+        <div class="wrap">
+          <div class="pkg-grid" id="pkgGrid"></div>
+          <div id="addonsMount"></div>
+          <div id="policyMount"></div>
+        </div>
+      </section>
+
+      <section id="terms" class="band">
+        <div class="wrap terms-grid">
+          <div>
+            <span class="eyebrow" id="termsEyebrow">WEDDINGS · OUR TERMS</span>
+            <h2 class="terms-title" id="termsTitle">Terms and conditions</h2>
+            <p class="terms-note" id="termsNote">Terms and conditions apply to all packages.</p>
+            <p class="terms-note" style="margin-top:8px;font-weight:600;color:var(--ink);">All prices are exclusive of 18% GST.</p>
+          </div>
+          <div class="terms-list" id="termsList"></div>
+        </div>
+
+        <div class="wrap">
+          <div class="bottom-back">
+            <a href="studio.html" class="back-btn">← Back to WE.3SSTUDIO</a>
+            <a href="contact.html" class="btn">Talk to us</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const CATEGORIES = [
+        {
+          key: 'weddings',
+          label: 'Wedding Packages',
+          shortLabel: 'Weddings (10)',
+          subtitle: 'Full coverage collections for intimate and grand weddings.',
+          deliveryNote: 'Delivery within 90 days',
+          packages: [
+            { index: '01', name: 'Photo Only', price: '₹17,999', services: ['Traditional photography'], deliverables: ['130+ photos', 'Basic album × 1', 'USB / digital delivery'], complimentary: ['Wall calendar × 1', 'Unlimited soft copies'] },
+            { index: '02', name: 'Basic', price: '₹37,999', services: ['Traditional photography', 'Traditional videography'], deliverables: ['170+ photos', 'Standard album × 1', 'Edited wedding video', 'USB / digital delivery'], complimentary: ['Wall calendar × 1', 'Photo frame × 1', 'Unlimited soft copies'] },
+            { index: '03', name: 'Bronze', price: '₹44,999', services: ['Traditional photography', 'Traditional videography', 'Pre or post shoot (4 hours)'], deliverables: ['230+ photos', 'Standard Plus album × 1', 'Edited wedding video', 'USB / digital delivery'], complimentary: ['Save the date invite', 'Wall calendar × 1', 'Photo frame × 1', 'Unlimited soft copies'] },
+            { index: '04', name: 'Silver', price: '₹59,999', services: ['Traditional photography', 'Traditional videography', 'Candid photography'], deliverables: ['350+ photos', 'Classic album × 1', 'Edited wedding video', 'Wedding highlight', 'USB / digital delivery'], complimentary: ['Pre or post shoot (4 hours)', 'Save the date invite / video', 'Wall calendar × 1', 'Photo frame × 2', 'Unlimited soft copies'] },
+            { index: '05', name: 'Gold', price: '₹68,999', services: ['Traditional photography', 'Traditional videography', 'Candid photography', 'Post wedding shoot'], deliverables: ['370+ photos', 'Classic Plus album × 1', 'Edited wedding video', 'Montage song / teaser', 'Wedding highlight', 'USB / digital delivery'], complimentary: ['Pre wedding shoot (4 hours)', 'Save the date invite / video / reels', 'Wall calendar × 1', 'Photo frame × 2', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+            { index: '06', name: 'Premium', price: '₹89,999', featured: true, services: ['Traditional photography', 'Traditional videography', 'Candid photography', 'Candid videography', 'Post wedding shoot'], deliverables: ['520+ photos', 'Premium album × 2', 'Edited wedding video / highlight / teaser', 'Montage song / save the date video', 'USB / digital delivery'], complimentary: ['Pre wedding shoot (6 hours)', 'Save the date invite / video / reels', 'Wall calendar × 1', 'Photo frame × 2', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+            { index: '07', name: 'Elite', price: '₹1,09,999', services: ['Traditional photography', 'Traditional videography', 'Candid photography', 'Candid videography', 'Post wedding shoot', 'Drone coverage'], deliverables: ['700+ photos', 'Premium album × 2', 'Outdoor album × 1', 'Edited wedding video / highlight / teaser', 'Montage song / save the date video', 'USB / digital delivery'], complimentary: ['Pre wedding shoot (6 hours)', 'Save the date invite / video / reels', 'Wall calendar × 1', 'Photo frame × 2', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+            { index: '08', name: 'Elegant', price: '₹1,39,999', services: ['Traditional photography', 'Traditional videography', 'Candid photography', 'Candid videography', 'Pre / post wedding shoot', 'Drone coverage', 'Live streaming'], deliverables: ['800+ photos', 'Premium album × 2', 'Outdoor album × 1', 'Edited wedding video / highlight / teaser', 'Montage song / save the date video', 'USB / digital delivery'], complimentary: ['Save the date invite / video / reels', 'Wall calendar × 2', 'Photo frame × 4', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+            { index: '09', name: 'Platinum', price: '₹1,59,999', services: ['Traditional photography', 'Traditional videography × 2', 'Candid photography', 'Candid videography', 'Pre / post wedding shoot', 'Drone coverage', 'Live streaming'], deliverables: ['800+ photos', 'Premium album × 2', 'Outdoor album × 1', 'Miniature book × 1', 'Edited wedding video / highlight / teaser', 'Montage song / save the date video', 'USB / digital delivery'], complimentary: ['Save the date invite / video / reels', 'Wall calendar × 2', 'Photo frame × 3', 'Resin frame × 2', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+            { index: '10', name: 'Signature', price: '₹1,99,999', featured: true, services: ['Traditional photography', 'Traditional videography × 2', 'Candid photography × 2', 'Candid videography', 'Pre / post wedding shoot', 'Drone coverage', 'Live streaming'], deliverables: ['900+ photos', 'Premium album × 3', 'Outdoor album × 1', 'Miniature book × 1', 'Edited wedding video / highlight / teaser', 'Montage song / save the date video', 'USB / digital delivery'], complimentary: ['Save the date invite / video / reels', 'Wall calendar × 2', 'Photo frame × 4', 'Resin frame × 2', 'Wedding garland frame × 1', 'Unlimited soft copies', 'Instant AI photo sharing at the event'] },
+          ],
+        },
+        {
+          key: 'reception',
+          label: 'Reception & Engagement Packages',
+          shortLabel: 'Reception & Engagement (6)',
+          subtitle: 'Evening celebrations, engagements and outdoor couple portraits.',
+          deliveryNote: 'Delivery within 90 days',
+          packages: [
+            { index: '01', name: 'Photo Only', price: '₹16,999', services: ['Traditional Photography'], deliverables: ['150+ Final Selected Photos', 'Standard Album – 1'], complimentary: ['Wall Calendar', 'Photo Frame', 'Unlimited Softcopies'] },
+            { index: '02', name: 'Basic', price: '₹29,999', services: ['Traditional Photography', 'Traditional Videography'], deliverables: ['150+ Final Selected Photos', 'Standard Album – 1', 'Edited Event Video', 'Photo Frame – 1'], complimentary: ['Wall Calendar – 1', 'Unlimited Softcopies'] },
+            { index: '03', name: 'Classic', price: '₹39,999', services: ['Traditional Photography', 'Candid Photography'], deliverables: ['200+ Final Selected Photos', 'Classic Album – 1', 'Wall Calendar – 1', 'Photo Frame – 1'], complimentary: ['Outdoor Shoot (2 Hours)', 'Instagram Reels', 'Unlimited Softcopies'] },
+            { index: '04', name: 'Premium', price: '₹49,999', featured: true, services: ['Traditional Photography', 'Traditional Videography', 'Candid Photography', 'Outdoor Shoot (4 Hours)'], deliverables: ['250+ Final Selected Photos', 'Premium Album – 1', 'Edited Event Video', 'Photo Frame – 2'], complimentary: ['Wall Calendar', 'Unlimited Softcopies', 'Montage Song', 'Instagram Reels'] },
+            { index: '05', name: 'Signature', price: '₹79,999', services: ['Traditional Photography', 'Traditional Videography', 'Candid Photography', 'Candid Videography', 'Outdoor Shoot'], deliverables: ['300+ Final Selected Photos', 'Premium Plus Album – 1', 'Candid Highlight / Teaser', 'Edited Event Video', 'Photo Frame – 2'], complimentary: ['Wall Calendar', 'Unlimited Softcopies', 'Montage Song', 'Instagram Reels'] },
+            { index: '06', name: 'Elite', price: '₹99,999', featured: true, services: ['Traditional Photography', 'Traditional Videography', 'Candid Photography', 'Candid Videography', 'Drone (or) LED Wall', 'Outdoor Shoot'], deliverables: ['300+ Final Selected Photos', 'Premium Plus Album – 1', 'Miniature Outdoor Album – 1', 'Candid Highlight / Teaser', 'Edited Event Video', 'Photo Frame – 2', 'Resin Frame – 1'], complimentary: ['Wall Calendar', 'Unlimited Softcopies', 'Montage Song', 'Instagram Reels'] },
+          ],
+        },
+        {
+          key: 'birthday',
+          label: 'Birthday Packages',
+          shortLabel: 'Birthday (6)',
+          subtitle: 'Joyful birthday milestones, outdoor shoots and celebration films.',
+          deliveryNote: 'Delivery within 60 days',
+          packages: [
+            { index: '01', name: 'Basic', price: '₹9,999', services: ['Traditional Photography (2 Hours)'], deliverables: ['100+ Final Selected Photos', 'Standard Album – 1', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1', 'Wall Calendar – 1'] },
+            { index: '02', name: 'Classic', price: '₹16,999', services: ['Traditional Photography (3 Hours)', 'Outdoor Shoot'], deliverables: ['150+ Final Selected Photos', 'Classic Album – 1', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1', 'Wall Calendar – 1', 'Instagram Reels'] },
+            { index: '03', name: 'Premium', price: '₹24,999', services: ['Traditional Photography', 'Candid Videography'], deliverables: ['170+ Final Selected Photos', 'Premium Album – 1', 'Celebration Film', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1', 'Wall Calendar – 1', 'Instagram Reels'] },
+            { index: '04', name: 'Premium +', price: '₹29,999', featured: true, services: ['Traditional Photography', 'Candid Videography', 'Outdoor Shoot'], deliverables: ['200+ Final Selected Photos', 'Premium Album – 1', 'Celebration Film', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1', 'Wall Calendar – 1', 'Teaser', 'Montage Song / Reels'] },
+            { index: '05', name: 'Signature', price: '₹38,999', services: ['Traditional Photography', 'Candid Photography', 'Traditional Videography'], deliverables: ['250+ Final Selected Photos', 'Premium Plus Album – 1', 'Celebration Film', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 2', 'Wall Calendar – 1', 'Montage Song / Reels', 'Outdoor Shoot (2 Hours)'] },
+            { index: '06', name: 'Elite', price: '₹44,999', featured: true, services: ['Traditional Photography', 'Candid Photography', 'Candid Videography', 'Outdoor Shoot'], deliverables: ['250+ Final Selected Photos', 'Premium Plus Album – 1', 'Celebration Film / Teaser / Highlight', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 2', 'Wall Calendar – 1', 'Montage Song / Reels'] },
+          ],
+        },
+        {
+          key: 'maternity',
+          label: 'Maternity Packages',
+          shortLabel: 'Maternity (6)',
+          subtitle: 'Indoor sessions, family coverage, outdoor shoots and maternity films.',
+          deliveryNote: 'Delivery within 60 days',
+          policy: ['Maternity Session Policy.', 'Client must inform us of any pregnancy-related restrictions. Poses and breaks will be adjusted for comfort.'],
+          packages: [
+            { index: '01', name: 'Mini Maternity', price: '₹7,999', includes: ['Couple Maternity Session (2 Hours Indoor)', '2 Outfits', '30+ Edited Photos', '2 Instagram Reels', '1 Photo Frame – 8×12'] },
+            { index: '02', name: 'Mini + Album', price: '₹12,999', includes: ['Traditional Photography', 'Family & Guest Coverage', '100+ Final Selected Photos', 'Unlimited Soft Copies', 'Standard Album – 1', 'Photo Frame – 1'], complimentary: ['Wall Calendar', 'Instagram Reels'] },
+            { index: '03', name: 'Classic', price: '₹19,999', includes: ['Traditional Photography', 'Couple Portraits', 'Family & Guest Coverage', '150+ Final Selected Photos', 'Unlimited Soft Copies', 'Standard Plus Album – 1', 'Outdoor Shoot'], complimentary: ['Wall Calendar', 'Photo Frame – 1', 'Instagram Reels'] },
+            { index: '04', name: 'Premium', price: '₹27,999', featured: true, includes: ['Traditional Photography', 'Traditional Videography', 'Couple Portraits', 'Family & Guest Coverage', '200+ Final Selected Photos', 'Unlimited Soft Copies', 'Premium Album – 1', 'Outdoor Shoot (3 Hours)', 'Maternity Film USB'], complimentary: ['Wall Calendar', 'Photo Frame – 2', 'Instagram Reels'] },
+            { index: '05', name: 'Premium +', price: '₹33,999', includes: ['Traditional Photography', 'Candid Videography', 'Couple Portraits', 'Family & Guest Coverage', '200+ Final Selected Photos', 'Unlimited Soft Copies', 'Premium Album – 1', 'Outdoor Shoot', 'Maternity Highlight / Teaser', 'Maternity Film USB'], complimentary: ['Wall Calendar', 'Photo Frame – 2', 'Instagram Reels'] },
+            { index: '06', name: 'Luxe', price: '₹44,999', featured: true, includes: ['Traditional Photography', 'Candid Videography', 'Candid Photography', 'Couple Portraits', 'Family & Guest Coverage', '250+ Final Selected Photos', 'Unlimited Soft Copies', 'Premium Plus Album – 1', 'Outdoor Shoot (3 Hours)', 'Maternity Highlight / Teaser', 'Maternity Film USB'], complimentary: ['Wall Calendar', 'Photo Frame – 2', 'Resin Frame – 1', 'Montage Song / Reels'] },
+          ],
+        },
+        {
+          key: 'baby',
+          label: 'Baby Shoot & Newborn Packages',
+          shortLabel: 'Baby & Newborn (4)',
+          subtitle: 'Gentle indoor studio portraits, curated props and baby films.',
+          deliveryNote: 'Delivery within 60 days',
+          policy: ['Baby Comfort & Safety.', 'Baby’s comfort and safety are our priority. Breaks and session timing may be adjusted as needed.'],
+          addons: [
+            ['Extra Hour', '₹1,500'],
+            ['Additional Prop Setup', '₹2,000'],
+            ['Extra Reel', '₹1,000'],
+            ['Album Upgrade', 'from ₹3,999'],
+            ['Extra Frame', 'from ₹899'],
+            ['Outdoor Location Charges', 'Actual'],
+          ],
+          packages: [
+            { index: '01', name: 'Little Moments', price: '₹5,999', services: ['Baby Shoot (2 Hours Indoor)'], deliverables: ['40+ Final Selected Photos', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1'] },
+            { index: '02', name: 'Classic', price: '₹8,999', services: ['Baby Shoot (3 Hours Indoor)', 'Parents & Family Portraits', '2 Set of Props'], deliverables: ['60+ Final Selected Photos', 'Mini Album', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1'] },
+            { index: '03', name: 'Premium', price: '₹14,999', featured: true, services: ['Baby Shoot', 'Parents & Family Portraits', 'Outdoor Shoot', '3 Set of Props'], deliverables: ['100+ Final Selected Photos', 'Classic Album', 'Unlimited Soft Copies'], complimentary: ['Photo Frame – 1', 'Instagram Reels', 'Montage Glimpse'] },
+            { index: '04', name: 'Elite', price: '₹24,999', featured: true, services: ['Baby Shoot', 'Baby Candid Video', 'Parents & Family Portraits', 'Outdoor Shoot', '3 Set of Props'], deliverables: ['100+ Final Selected Photos', 'Premium Album – 1', 'Cinematic Baby Film', 'Resin Frame – 1', 'Photo Frame – 2', 'Unlimited Soft Copies'], complimentary: ['Wall Calendar', 'Instagram Reels'] },
+          ],
+        },
+      ];
+
+      const CATEGORY_TERMS = {
+        weddings: {
+          eyebrow: 'WEDDINGS · OUR TERMS',
+          title: 'Wedding Terms and conditions',
+          note: 'Terms and conditions apply to all packages.',
+          items: [
+            ['01', 'Booking fee.', 'A non-refundable deposit of 15% of the package price secures your date. It is deducted from the final balance.'],
+            ['02', 'Payment.', '50% of the package price is due before the event. The balance is due on or before delivery.'],
+            ['03', 'Cancellation and rescheduling.', 'The booking fee is non-refundable. One reschedule is allowed, subject to availability.'],
+            ['04', 'Additional charges.', 'Extra hours and photos requested on the event day are billed. Travel fees apply beyond 75 km from our base.'],
+            ['05', 'Photo selection.', 'You select the photos. We edit and deliver only those you provide.'],
+            ['06', 'Delivery.', 'Photos, videos and albums are delivered within 90 days.'],
+            ['07', 'Album approval.', 'We send the album for your approval before printing. Changes after approval may cost extra.'],
+          ],
+        },
+        reception: {
+          eyebrow: 'RECEPTION & ENGAGEMENT · OUR TERMS',
+          title: 'Reception & Engagement Terms',
+          note: 'Terms & Conditions Apply*',
+          items: [
+            ['01', 'Booking Fee.', 'A non-refundable deposit of 15% of the total package price is required at the time of booking to secure your date. This fee will be deducted from the final balance.'],
+            ['02', 'Payment Schedule.', '50% of the package price is due to the event. The remaining balance to be settled on or before delivery.'],
+            ['03', 'Cancellation & Rescheduling.', 'Booking fee is non-refundable. One reschedule is permitted, subject to availability.'],
+            ['04', 'Additional Charges.', 'Extra hours & photos requested on the event day will be billed. Travel fees will apply for events outside a 75 km radius from our base location.'],
+            ['05', 'Photo Selection.', 'Photo selection must be made by the client. We will edit and deliver only the photos selected and provided by the client.'],
+            ['06', 'Delivery Terms.', 'Final photos, videos & albums will be delivered within 90 days.'],
+            ['07', 'Album Approval.', 'Album will be sent for approval before printing. Changes after approval may incur additional charges.'],
+          ],
+        },
+        birthday: {
+          eyebrow: 'BIRTHDAY · OUR TERMS',
+          title: 'Birthday Terms',
+          note: 'Terms & Conditions Apply*',
+          items: [
+            ['01', 'Booking Fee.', 'A non-refundable deposit of 15% of the total package price is required at the time of booking to secure your date. This fee will be deducted from the final balance.'],
+            ['02', 'Payment Schedule.', '50% of the package price is due to the event. The remaining balance to be settled on or before delivery.'],
+            ['03', 'Cancellation Policy.', 'If the event is canceled by the client: Booking fee retained, no additional charges.'],
+            ['04', 'Additional Charges.', 'Extra hours & photos requested on the event day will be billed. Travel fees will apply for events outside a 75 km radius from our base location.'],
+            ['05', 'Photo Selection.', 'Photo selection must be made by the client. We will edit and deliver only the photos selected and provided by the client.'],
+            ['06', 'Delivery Terms.', 'Final photos, videos & albums will be delivered within 60 days.'],
+            ['07', 'Album Approval.', 'Album will be sent for approval before printing. Changes after approval may incur additional charges.'],
+          ],
+        },
+        maternity: {
+          eyebrow: 'MATERNITY · OUR TERMS',
+          title: 'Maternity Terms',
+          note: 'Terms & Conditions Apply*',
+          items: [
+            ['01', 'Booking Fee.', 'A non-refundable deposit of 15% of the total package price is required at the time of booking to secure your date. This fee will be deducted from the final balance.'],
+            ['02', 'Payment Schedule.', '50% of the package price is due to the event. The remaining balance to be settled on or before delivery.'],
+            ['03', 'Cancellation & Rescheduling.', 'Booking fee is non-refundable. One reschedule is permitted, subject to availability.'],
+            ['04', 'Additional Charges.', 'Extra hours & photos requested on the event day will be billed. Travel fees will apply for events outside a 75 km radius from our base location.'],
+            ['05', 'Maternity Session Policy.', 'Client must inform us of any pregnancy-related restrictions. Poses and breaks will be adjusted for comfort.'],
+            ['06', 'Photo Selection.', 'Photo selection must be made by the client. We will edit and deliver only the photos selected and provided by the client.'],
+            ['07', 'Delivery Terms.', 'Final photos, videos & albums will be delivered within 60 days.'],
+            ['08', 'Album Approval.', 'Album will be sent for approval before printing. Changes after approval may incur additional charges.'],
+          ],
+        },
+        baby: {
+          eyebrow: 'BABY SHOOT & NEWBORN · OUR TERMS',
+          title: 'Baby Shoot & Newborn Terms',
+          note: 'Terms & Conditions Apply*',
+          items: [
+            ['01', 'Booking Fee.', 'A non-refundable deposit of 15% of the total package price is required at the time of booking to secure your date. This fee will be deducted from the final balance.'],
+            ['02', 'Payment Schedule.', '50% of the package price is due to the event. The remaining balance to be settled on or before delivery.'],
+            ['03', 'Cancellation & Rescheduling.', 'Booking fee is non-refundable. One reschedule is permitted, subject to availability.'],
+            ['04', 'Additional Charges.', 'Extra hours & photos requested on the event day will be billed. Travel fees will apply for events outside a 75 km radius from our base location.'],
+            ['05', 'Baby Comfort & Safety.', 'Baby’s comfort and safety are our priority. Breaks and session timing may be adjusted as needed.'],
+            ['06', 'Photo Selection.', 'Photo selection must be made by the client. We will edit and deliver only the photos selected and provided by the client.'],
+            ['07', 'Delivery Terms.', 'Final photos, videos & albums will be delivered within 60 days.'],
+            ['08', 'Album Approval.', 'Album will be sent for approval before printing. Changes after approval may incur additional charges.'],
+          ],
+        },
+      };
+
+      document.getElementById('catTabs').innerHTML = CATEGORIES.map((c, idx) =>
+        `<button type="button" role="tab" aria-selected="${idx === 0}" class="pkg-tab ${idx === 0 ? 'active' : ''}" onclick="showCategory('${c.key}', this)">${c.shortLabel}</button>`
+      ).join('');
+
+      function showCategory(key, btn) {
+        if (btn) {
+          document.querySelectorAll('.pkg-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        }
+        const cat = CATEGORIES.find(c => c.key === key) || CATEGORIES[0];
+        document.getElementById('catTitle').textContent = cat.label;
+        document.getElementById('catSub').textContent = cat.subtitle;
+        document.getElementById('pkgGrid').innerHTML = cat.packages.map(p => {
+          const wa = encodeURIComponent(`Hello WE.3SSTUDIO, I would like to enquire about the ${cat.label} — ${p.name} (${p.price} + 18% GST).`);
+          const enqHref = `enquire.html?division=studio&package=${encodeURIComponent(`${cat.label} — ${p.name} (${p.price})`)}`;
+          const hasIncludes = Array.isArray(p.includes);
+          const bodyHtml = hasIncludes
+            ? `<div class="pkg-groups ${p.complimentary ? 'two-col' : ''}">
+                 <div class="pkg-group"><h4>Includes</h4><ul>${p.includes.map(i => `<li>${i}</li>`).join('')}</ul></div>
+                 ${p.complimentary ? `<div class="pkg-group"><h4>Complimentary</h4><ul>${p.complimentary.map(i => `<li>${i}</li>`).join('')}</ul></div>` : ''}
+               </div>`
+            : `<div class="pkg-groups">
+                 <div class="pkg-group"><h4>Services</h4><ul>${p.services.map(i => `<li>${i}</li>`).join('')}</ul></div>
+                 <div class="pkg-group"><h4>Deliverables</h4><ul>${p.deliverables.map(i => `<li>${i}</li>`).join('')}</ul></div>
+                 <div class="pkg-group"><h4>Complimentary</h4><ul>${p.complimentary.map(i => `<li>${i}</li>`).join('')}</ul></div>
+               </div>`;
+          return `
+            <article class="pkg-card ${p.featured ? 'featured' : ''}">
+              <div class="pkg-card-top">
+                <div><span class="pkg-num">${p.index}</span><h3 class="pkg-name">${p.name}</h3></div>
+                <div class="pkg-price">${p.price} <span style="display:block;font-size:11px;font-weight:500;letter-spacing:0.12em;color:var(--mute);text-align:right;text-transform:uppercase;">+ GST (18%)</span></div>
+              </div>
+              ${bodyHtml}
+              <div class="pkg-card-foot">
+                <span class="pkg-deposit">15% booking deposit · ${cat.deliveryNote}</span>
+                <div style="display:flex;gap:16px;align-items:center;">
+                  <a href="${enqHref}" class="btn link">Enquire</a>
+                  <a href="https://wa.me/917010751626?text=${wa}" target="_blank" rel="noopener noreferrer" class="btn outline" style="padding:9px 16px;">WhatsApp</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('addonsMount').innerHTML = cat.addons
+          ? `<div class="addons-box"><span class="eyebrow">BABY SHOOT &amp; NEWBORN · ADD-ONS</span><div class="addons-grid">${cat.addons.map(([n, pr]) => `<div class="addon-item"><span>${n}</span><strong>${pr}${pr === 'Actual' ? '' : ' <small style="font-size:11px;font-weight:500;color:var(--mute);">+ GST</small>'}</strong></div>`).join('')}</div><p style="margin:14px 0 0;font-size:12.5px;color:var(--mute);">*All add-on prices are exclusive of 18% GST.</p></div>`
+          : '';
+        document.getElementById('policyMount').innerHTML = '';
+
+        const ct = CATEGORY_TERMS[cat.key] || CATEGORY_TERMS.weddings;
+        document.getElementById('termsEyebrow').textContent = ct.eyebrow;
+        document.getElementById('termsTitle').textContent = ct.title;
+        document.getElementById('termsNote').textContent = ct.note;
+        document.getElementById('termsList').innerHTML = ct.items.map(([n, t, b]) =>
+          `<div class="term-row"><span class="term-num">${n}</span><p><strong>${t}</strong> ${b}</p></div>`
+        ).join('');
+      }
+
+      const initialCat = new URLSearchParams(location.search).get('category');
+      if (initialCat && CATEGORIES.some(c => c.key === initialCat)) {
+        const matchBtn = Array.from(document.querySelectorAll('.pkg-tab')).find(b => b.getAttribute('onclick')?.includes(`'${initialCat}'`));
+        showCategory(initialCat, matchBtn);
+        document.getElementById('backTop').href = `studio.html?category=${initialCat}`;
+      } else {
+        showCategory('weddings');
+      }
+    </script>
+  </body>
+</html>
